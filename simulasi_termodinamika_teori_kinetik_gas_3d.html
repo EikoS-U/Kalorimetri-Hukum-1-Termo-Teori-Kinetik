@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Termodinamika & Teori Kinetik Gas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --bg-app: #eef4fb;
+      --bg-header: #ffffff;
+      --bg-panel: #f6f9fe;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f7ff;
+      --border-subtle: #d5e2f2;
+      --border-accent: #0284c7;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-cyan: #0891b2;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-emerald: #059669;
+      --accent-violet: #7c3aed;
+      --footer-color: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Layout Grid Utama 4 Bagian */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 1. BLOCK ATAS: Header Navigasi Colorful & Ramah Mata */
+    .top-header {
+      background: linear-gradient(90deg, #ffffff 0%, #f0f7ff 50%, #fdf4ff 100%);
+      border-bottom: 2px solid var(--border-subtle);
+      padding: 9px 18px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 55%, #f97316 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #0f172a;
+    }
+
+    .brand-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .chapter-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-btn {
+      font-family: 'Fredoka', sans-serif;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .chapter-btn[data-chapter="19"].active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+
+    .chapter-btn[data-chapter="20"].active {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+    }
+
+    .chapter-btn[data-chapter="21"].active {
+      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      color: #ffffff;
+      border-color: #7c3aed;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
+    }
+
+    .submodule-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .sub-btn {
+      font-family: 'Nunito', sans-serif;
+      background: transparent;
+      color: #475569;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .sub-btn:hover {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .sub-btn.active {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #f59e0b;
+      font-weight: 800;
+    }
+
+    /* Workspace 3 Kolom Proporsional */
+    .workspace {
+      display: grid;
+      grid-template-columns: 315px 1fr 390px;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 2. BLOCK PANEL KIRI: Kontrol & Data Kuantitatif */
+    .left-panel {
+      background: linear-gradient(180deg, #f5f9ff 0%, #eef5fc 100%);
+      border-right: 2px solid var(--border-subtle);
+      padding: 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .panel-section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0369a1;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      border-top: 3.5px solid #0ea5e9;
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    select.ctrl-select {
+      width: 100%;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select.ctrl-select:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .action-btn {
+      font-family: 'Fredoka', sans-serif;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .action-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .action-btn.warm {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      border-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+    }
+
+    .action-btn.cool {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .action-btn.active-mode {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #047857;
+    }
+
+    /* Kotak Data Kuantitatif Real-Time di Panel Kiri */
+    .realtime-section {
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      border-top: 3.5px solid #8b5cf6;
+      border-radius: 12px;
+      padding: 11px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .data-cell {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 9px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .data-cell:nth-child(1) {
+      border-top: 3px solid #0ea5e9;
+      background: #f0f9ff;
+    }
+    .data-cell:nth-child(2) {
+      border-top: 3px solid #10b981;
+      background: #ecfdf5;
+    }
+    .data-cell:nth-child(3) {
+      border-top: 3px solid #f97316;
+      background: #fff7ed;
+    }
+    .data-cell:nth-child(4) {
+      border-top: 3px solid #8b5cf6;
+      background: #f5f3ff;
+    }
+
+    .data-cell-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .data-cell-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .global-controls {
+      margin-top: auto;
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* 3. BLOCK TENGAH: Kanvas 3D Gelap Lembut agar Animasi Sangat Kontras & Jelas */
+    .center-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1d2d4e 0%, #0f172a 68%, #080d1a 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #canvas-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Overlay Label 3D */
+    #labels-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #label-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .label-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(4px);
+      color: #f8fafc;
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.12s ease;
+    }
+
+    .label-3d.warm-tag {
+      border-color: rgba(251, 146, 60, 0.75);
+      color: #fed7aa;
+    }
+
+    .label-3d.cool-tag {
+      border-color: rgba(96, 165, 250, 0.75);
+      color: #bfdbfe;
+    }
+
+    .camera-hint {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .stage-status-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* Footer Wajib di Bagian Bawah Tengah */
+    .stage-footer {
+      width: 100%;
+      text-align: center;
+      padding: 6px 12px;
+      background: rgba(9, 14, 26, 0.94);
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--footer-color);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    /* 4. BLOCK PANEL KANAN: Penjelasan Konsep, Rumus, Grafik & Miskonsepsi */
+    .right-panel {
+      background: linear-gradient(180deg, #f8faff 0%, #f1f6fd 100%);
+      border-left: 2px solid var(--border-subtle);
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .concept-card {
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      border-top: 3.5px solid #0284c7;
+      border-radius: 12px;
+      padding: 12px 13px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+    }
+
+    .concept-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .concept-desc {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0c4a6e;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .formula-box > div {
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .formula-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 2px;
+    }
+
+    .chart-wrapper {
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      border-top: 3.5px solid #10b981;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+    }
+
+    .chart-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #mini-chart {
+      width: 100%;
+      height: 165px;
+      display: block;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+
+    .pitfall-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 11px 12px;
+      flex-shrink: 0;
+    }
+
+    .pitfall-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b45309;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pitfall-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.55;
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Responsif untuk layar sedang/kecil */
+    @media (max-width: 1100px) {
+      html, body {
+        height: auto;
+        overflow-y: auto;
+      }
+      .app-shell {
+        height: auto;
+        overflow: visible;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 430px auto;
+        height: auto;
+        overflow: visible;
+      }
+      .left-panel, .right-panel {
+        border: none;
+        border-bottom: 2px solid var(--border-subtle);
+        overflow-y: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. BLOCK ATAS: Header Navigasi -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="brand-title">
+          <div class="brand-icon" title="Simulasi Termodinamika & Kinetik Gas">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+              <circle cx="11.5" cy="17.5" r="1.5" fill="#ffffff" stroke="none"></circle>
+              <circle cx="19" cy="6" r="1.4" fill="#fde047" stroke="none"></circle>
+              <circle cx="5" cy="8" r="1.2" fill="#bae6fd" stroke="none"></circle>
+            </svg>
+          </div>
+          <h1>Kalorimetri, Hukum I Termodinamika, &amp; Teori Kinetik Gas</h1>
+        </div>
+        <nav class="chapter-tabs" id="chapter-tabs">
+          <button class="chapter-btn active" data-chapter="19">Suhu &amp; Pemuaian</button>
+          <button class="chapter-btn" data-chapter="20">Hukum I Termodinamika</button>
+          <button class="chapter-btn" data-chapter="21">Teori Kinetik Gas</button>
+        </nav>
+      </div>
+      <div class="submodule-bar" id="submodule-bar"></div>
+    </header>
+
+    <!-- Area 3 Kolom Utama -->
+    <main class="workspace">
+      <!-- 2. BLOCK PANEL KIRI: Kontrol Simulasi & Data Kuantitatif Real-Time -->
+      <aside class="left-panel">
+        <div>
+          <div class="panel-section-title">
+            <span>🎛 Parameter &amp; Kontrol Modul</span>
+          </div>
+          <div class="control-group" id="dynamic-controls"></div>
+        </div>
+
+        <div class="realtime-section">
+          <div class="panel-section-title" style="color: #6d28d9; margin-bottom: 7px;">
+            <span>📊 Data Kuantitatif Real-Time</span>
+          </div>
+          <div class="data-grid" id="realtime-data-grid"></div>
+        </div>
+
+        <div class="global-controls">
+          <div class="panel-section-title" style="margin-bottom: 2px;">
+            <span>🎮 Kontrol Umum &amp; Kamera</span>
+          </div>
+          <div class="btn-grid-2">
+            <button id="btn-play-pause" class="action-btn primary">⏸ Jeda</button>
+            <button id="btn-reset-sim" class="action-btn">↺ Reset Modul</button>
+            <button id="btn-toggle-labels" class="action-btn active-mode">🏷 Label 3D: ON</button>
+            <button id="btn-reset-cam" class="action-btn">🎥 Reset Kamera</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 3. BLOCK TENGAH: Kanvas Simulasi 3D Utama + Footer -->
+      <section class="center-stage">
+        <div id="canvas-container">
+          <canvas id="three-canvas"></canvas>
+          <div id="labels-overlay">
+            <svg id="label-lines-svg"></svg>
+          </div>
+          <div class="camera-hint">Seret: Putar 3D | Scroll: Zoom | Klik Kanan: Geser</div>
+          <div class="stage-status-badge" id="stage-status-badge">Simulasi Aktif</div>
+        </div>
+        <footer class="stage-footer">
+          Simulasi Termodinamika &amp; Teori Kinetik Gas - Zulaikah - Eko
+        </footer>
+      </section>
+
+      <!-- 4. BLOCK KANAN: Penjelasan Konsep, Rumus & Grafik -->
+      <aside class="right-panel">
+        <div class="concept-card">
+          <h2 class="concept-title" id="info-title">Judul Submodul</h2>
+          <p class="concept-desc" id="info-desc">Penjelasan konsep fisika...</p>
+        </div>
+
+        <div class="formula-box" id="info-formula"></div>
+
+        <div class="chart-wrapper">
+          <div class="chart-header">
+            <span id="chart-title">Grafik Analisis</span>
+            <span id="chart-subtitle" style="color:#059669; font-weight:700;">Real-time</span>
+          </div>
+          <canvas id="mini-chart"></canvas>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="pitfall-title">⚠ Pencegahan Miskonsepsi</div>
+          <div class="pitfall-text" id="info-pitfall">Catatan miskonsepsi...</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA KURIKULUM & KONSEP FISIKA (BAB 19, 20, 21 SERWAY & JEWETT)
+    // =========================================================================
+    const CURRICULUM = {
+      19: {
+        title: "Bab 19: Suhu & Pemuaian",
+        submodules: [
+          {
+            id: "19.1",
+            label: "Hukum Ke-Nol & Kesetimbangan",
+            title: "Hukum Ke-Nol Termodinamika & Kesetimbangan Termal",
+            desc: "Jika benda A dan benda B masing-masing berada dalam kesetimbangan termal dengan benda ketiga C (termometer), maka A dan B berada dalam kesetimbangan termal satu sama lain. Ketika dua benda bersuhu berbeda disentuhkan, energi kalor berpindah secara spontan dari suhu tinggi ke suhu rendah hingga keduanya mencapai suhu akhir yang sama.",
+            formulas: [
+              "Jika T_A = T_C dan T_B = T_C, maka T_A = T_B",
+              "Q_lepas + Q_terima = 0  ⇒  m_A c_A ΔT_A + m_B c_B ΔT_B = 0"
+            ],
+            formulaNote: "Kesetimbangan termal berarti tidak ada lagi aliran energi kalor neto.",
+            chartTitle: "Kurva Evolusi Suhu T(t)",
+            chartSub: "A, B & Termometer C",
+            pitfall: "Suhu dan kalor bukanlah besaran yang sama! Suhu menyatakan derajat panas benda (ukuran energi kinetik rata-rata partikel), sedangkan kalor (Q) adalah energi yang berpindah akibat perbedaan suhu."
+          },
+          {
+            id: "19.2",
+            label: "Pemuaian Termal & Bimetal",
+            title: "Pemuaian Termal Zat Padat & Strip Bimetal",
+            desc: "Kenaikan suhu memperbesar amplitudo getaran asimetris atom di sekitar posisi setimbangnya sehingga jarak rata-rata antaratom membesar. Akibatnya, seluruh dimensi benda padat (termasuk rongga atau lubang di dalamnya) ikut memuai. Pada strip bimetal, dua logam dengan koefisien muai linear α berbeda dikeling menjadi satu sehingga melengkung saat dipanaskan.",
+            formulas: [
+              "ΔL = α L_i ΔT   |   ΔA = 2α A_i ΔT   |   ΔV = β V_i ΔT",
+              "α_kuningan = 19×10⁻⁶ /°C  >  α_baja = 11×10⁻⁶ /°C"
+            ],
+            formulaNote: "Koefisien muai volume isotropik β ≈ 3α.",
+            chartTitle: "Pertambahan Panjang Relatif (ΔL/L₀)",
+            chartSub: "Kuningan vs Baja",
+            pitfall: "Rongga atau lubang pada pelat logam yang dipanaskan TIDAK mengecil! Lubang tersebut memuai dengan laju yang persis sama seolah-olah terisi oleh bahan logam padat yang sama."
+          },
+          {
+            id: "19.3",
+            label: "Anomali Air (0°C - 10°C)",
+            title: "Perilaku Anomali Air pada Rentang 0°C – 10°C",
+            desc: "Berbeda dengan sebagian besar cairan, air menyusut saat dipanaskan dari 0°C hingga 4°C karena runtuhnya struktur ikatan hidrogen terbuka menyerupai kristal es. Massa jenis air mencapai nilai maksimum ρ = 1,000 g/cm³ tepat pada suhu 4°C. Akibatnya, danau membeku dari permukaan atas terlebih dahulu sementara air di dasar tetap 4°C.",
+            formulas: [
+              "ρ_maks = 1,000 g/cm³ (1000 kg/m³) pada T = 4,0 °C",
+              "0°C ≤ T < 4°C : dρ/dT > 0  |  T > 4°C : dρ/dT < 0"
+            ],
+            formulaNote: "Melindungi ekosistem akuatik di dasar danau saat musim dingin.",
+            chartTitle: "Massa Jenis Air ρ vs Suhu T",
+            chartSub: "Puncak di 4°C",
+            pitfall: "Air tidak terus memadat ketika didinginkan hingga 0°C. Di bawah 4°C, volume air justru mengembang (massa jenis turun) sehingga air dingin 0°C mengapung di permukaan dan membeku di atas."
+          }
+        ]
+      },
+      20: {
+        title: "Bab 20: Hukum I Termodinamika",
+        submodules: [
+          {
+            id: "20.1",
+            label: "Perubahan Fase & Kalor Laten",
+            title: "Kalorimetri, Perubahan Fase & Kalor Laten",
+            desc: "Saat zat menerima kalor, energinya dapat menaikkan suhu (kalor sensibel Q = mcΔT) atau memutus ikatan antarmolekul pada suhu tetap selama perubahan fase (kalor laten Q = ±mL). Pada 1,00 g H₂O dari −30°C hingga 120°C, terjadi lima tahap pemanasan: es padat (A), peleburan di 0°C (B), air cair (C), penguapan di 100°C (D), dan uap panas (E).",
+            formulas: [
+              "Q = m c ΔT  (Perubahan suhu)   |   Q = ± m L  (Perubahan fase)",
+              "L_f (es) = 3,33×10⁵ J/kg   |   L_v (air) = 2,26×10⁶ J/kg"
+            ],
+            formulaNote: "Kalor penguapan air (2260 J/g) jauh lebih besar daripada kalor leburnya (333 J/g).",
+            chartTitle: "Kurva Pemanasan H₂O (T vs Q)",
+            chartSub: "Tahap A – B – C – D – E",
+            pitfall: "Penambahan kalor tidak selalu menaikkan suhu! Selama proses peleburan (0°C) dan pendidihan (100°C), suhu campuran tetap konstan karena kalor digunakan mengubah energi potensial antarmolekul."
+          },
+          {
+            id: "20.2",
+            label: "Proses Gas & Diagram PV",
+            title: "Hukum Pertama Termodinamika & Proses Gas",
+            desc: "Perubahan energi dalam sistem (ΔE_int) sama dengan jumlah kalor (Q) yang masuk ke sistem ditambah kerja (W) yang dilakukan pada sistem. Keempat proses kuasi-statik ideal—Isobarik (P tetap), Isovolumetrik (V tetap), Isotermal (T tetap), dan Adiabatik (Q = 0)—membentuk lintasan khas pada diagram tekanan-volume (PV).",
+            formulas: [
+              "ΔE_int = Q + W   |   W = −∫ P dV   |   ΔE_int = n C_V ΔT",
+              "Adiabatik: P V^γ = konstan  (γ = C_P / C_V = 1,67 monoatomik)"
+            ],
+            formulaNote: "Konvensi Serway: W > 0 jika gas dikompresi, W < 0 jika gas memuai.",
+            chartTitle: "Diagram Tekanan-Volume (P–V)",
+            chartSub: "Lintasan Kuasi-Statik",
+            pitfall: "Jangan tertukar tanda kerja W! Dalam fisika (Serway), W adalah kerja PADA gas (W = −PΔV). Saat gas memuai (ΔV > 0), gas melakukan kerja keluar sehingga kerja pada gas bernilai negatif (W < 0)."
+          },
+          {
+            id: "20.3",
+            label: "Konduksi, Konveksi & Radiasi",
+            title: "Mekanisme Perpindahan Energi Kalor",
+            desc: "Energi termal berpindah melalui tiga mekanisme utama: (1) Konduksi melalui tumbukan atom dan elektron bebas tanpa perpindahan massa makroskopik; (2) Konveksi melalui aliran massa fluida akibat perbedaan massa jenis karena pemanasan; dan (3) Radiasi gelombang elektromagnetik yang tidak memerlukan medium perantara.",
+            formulas: [
+              "Konduksi: P = k A |dT/dx|   |   T_antar = (k₁L₂T_h + k₂L₁T_c)/(k₁L₂ + k₂L₁)",
+              "Radiasi Stefan-Boltzmann: P = σ A e T⁴   (σ = 5,67×10⁻⁸ W/m²·K⁴)"
+            ],
+            formulaNote: "Laju radiasi sangat sensitif terhadap suhu mutlak T (pangkat empat).",
+            chartTitle: "Profil Suhu / Daya Termal",
+            chartSub: "Mode Transfer Kalor",
+            pitfall: "Benda tidak 'mengandung kalor'. Kalor hanyalah energi dalam transit. Selain itu, semua benda bersuhu di atas 0 K terus memancarkan sekaligus menyerap radiasi termal dari lingkungannya."
+          }
+        ]
+      },
+      21: {
+        title: "Bab 21: Teori Kinetik Gas",
+        submodules: [
+          {
+            id: "21.1",
+            label: "Tumbukan Molekul & Tekanan",
+            title: "Model Molekuler Gas Ideal & Tekanan Kinetik",
+            desc: "Tekanan gas pada dinding wadah timbul dari impuls tumbukan lenting sempurna jutaan molekul per detik. Teori kinetik menghubungkan besaran makroskopik (tekanan P dan suhu mutlak T) secara langsung dengan energi kinetik translasi rata-rata molekul tunggal.",
+            formulas: [
+              "P = (2/3)(N/V)(½ m₀ v̄²)   |   K_rata = ½ m₀ v̄² = (3/2) k_B T",
+              "v_rms = √(3 k_B T / m₀) = √(3 R T / M)"
+            ],
+            formulaNote: "k_B = 1,38×10⁻²³ J/K, R = 8,314 J/mol·K.",
+            chartTitle: "Kelajuan v_rms Berbagai Gas",
+            chartSub: "Pada Suhu T Aktif",
+            pitfall: "Pada suhu T yang sama, molekul gas ringan (seperti H₂ atau He) dan gas berat (seperti O₂ atau CO₂) memiliki energi kinetik translasi rata-rata yang SAMA, tetapi kelajuan v_rms gas ringan jauh lebih besar!"
+          },
+          {
+            id: "21.2",
+            label: "Ekipartisi Energi Molekul",
+            title: "Teorema Ekipartisi Energi & Kalor Jenis Molar",
+            desc: "Setiap derajat kebebasan molekul yang berkontribusi kuadratik terhadap energi menyumbang rata-rata ½ k_B T per molekul (atau ½ R per mol) pada energi dalam gas. Pada molekul diatomik (seperti H₂ atau N₂), mekanika kuantum membekukan derajat kebebasan rotasi pada suhu sangat rendah dan vibrasi pada suhu ruang, sehingga C_V meningkat bertahap terhadap suhu.",
+            formulas: [
+              "E_int = (f/2) n R T   |   C_V = (f/2) R   |   C_P = C_V + R",
+              "Diatomik: f = 3 (translasi) → f = 5 (+rotasi) → f = 7 (+vibrasi)"
+            ],
+            formulaNote: "Tangga kuantum kapasitas kalor membuktikan sifat diskrit tingkat energi molekul.",
+            chartTitle: "Kurva Logaritmik C_V/R vs Suhu T",
+            chartSub: "Aktivasi Derajat Kebebasan",
+            pitfall: "Tidak semua derajat kebebasan aktif pada suhu ruang! Pada suhu 300 K, molekul diatomik memiliki C_V ≈ (5/2)R (translasi + rotasi aktif), sedangkan mode vibrasi baru aktif pada suhu ribuan Kelvin."
+          },
+          {
+            id: "21.3",
+            label: "Distribusi Kelajuan Maxwell",
+            title: "Distribusi Kelajuan Molekul Maxwell-Boltzmann",
+            desc: "Molekul-molekul dalam gas ideal tidak bergerak dengan kelajuan seragam, melainkan tersebar mengikuti fungsi distribusi Maxwell-Boltzmann N_v. Kurva ini bersifat asimetris dengan ekor panjang ke arah kelajuan tinggi, sehingga kelajuan akar kuadrat rata-rata (v_rms) selalu lebih besar daripada kelajuan rata-rata (v_avg) dan kelajuan paling mungkin (v_mp).",
+            formulas: [
+              "N_v = 4π N (m₀ / 2π k_B T)^(3/2) v² exp(−m₀ v² / 2 k_B T)",
+              "v_mp = √(2RT/M)  <  v_avg = √(8RT/πM)  <  v_rms = √(3RT/M)"
+            ],
+            formulaNote: "Perbandingan: v_mp : v_avg : v_rms = 1,00 : 1,13 : 1,22.",
+            chartTitle: "Kurva Distribusi Maxwell-Boltzmann",
+            chartSub: "v_mp, v_avg, dan v_rms",
+            pitfall: "Kelajuan rata-rata molekul (v_avg) TIDAK sama dengan kelajuan paling mungkin (v_mp = puncak kurva) maupun kelajuan akar rata-rata kuadrat (v_rms). Karena kurva menceng ke kanan, selalu berlaku v_rms > v_avg > v_mp."
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE APLIKASI & SIMULASI
+    // =========================================================================
+    const state = {
+      chapter: 19,
+      subId: "19.1",
+      paused: false,
+      showLabels: true,
+      simTime: 0,
+
+      // 19.1 Hukum Ke-Nol
+      s19_1: {
+        tA: 85,
+        tB: 15,
+        tC: 25,
+        probeMode: "none", // "none" | "A" | "B" | "AB"
+        heatPulses: []
+      },
+
+      // 19.2 Pemuaian & Bimetal
+      s19_2: {
+        mode: "plate", // "plate" | "bimetal"
+        temp: 25,
+        material: "kuningan" // kuningan | aluminium | baja
+      },
+
+      // 19.3 Anomali Air
+      s19_3: {
+        airTemp: 10.0,
+        layers: [10, 10, 10, 10, 10], // permukaan ke dasar
+        iceThickness: 0
+      },
+
+      // 20.1 Perubahan Fase
+      s20_1: {
+        heatAdded: 0, // Joule untuk 1.00 g H2O (0 s/d 3075 J)
+        heatingRate: 180, // J/s
+        autoHeat: true
+      },
+
+      // 20.2 Proses Gas & Diagram PV
+      s20_2: {
+        process: "isobaric", // isobaric | isovolumetric | isothermal | adiabatic
+        targetRatio: 1.8,
+        progress: 0, // 0..1
+        dir: 1,
+        P0: 100, // kPa
+        V0: 2.0, // Liter
+        T0: 300, // K
+        history: []
+      },
+
+      // 20.3 Konduksi, Konveksi & Radiasi
+      s20_3: {
+        mode: "conduction", // conduction | convection | radiation
+        th: 400,
+        tc: 20,
+        k1: 401, // Tembaga
+        k2: 50,  // Baja
+        radTemp: 1200, // K
+        emissivity: 0.90
+      },
+
+      // 21.1 Tumbukan & Tekanan
+      s21_1: {
+        temp: 300,
+        boxScale: 1.0,
+        gas: "N2",
+        wallFlash: 0
+      },
+
+      // 21.2 Ekipartisi Energi
+      s21_2: {
+        molType: "diatomic", // monoatomic | diatomic
+        temp: 300
+      },
+
+      // 21.3 Distribusi Maxwell
+      s21_3: {
+        temp: 300,
+        gas: "N2"
+      }
+    };
+
+    const GAS_DATA = {
+      H2:  { name: "Hidrogen (H₂)", M: 0.00202, color: 0x38bdf8 },
+      He:  { name: "Helium (He)",   M: 0.00400, color: 0xa78bfa },
+      N2:  { name: "Nitrogen (N₂)", M: 0.02801, color: 0x34d399 },
+      O2:  { name: "Oksigen (O₂)",  M: 0.03200, color: 0xfb7185 },
+      CO2: { name: "Karbon Dioksida (CO₂)", M: 0.04401, color: 0xfbbf24 }
+    };
+
+    // =========================================================================
+    // INISIALISASI THREE.JS SCENE, KAMERA, PENCAHAYAAN & CONTROLS
+    // =========================================================================
+    const container = document.getElementById("canvas-container");
+    const canvas = document.getElementById("three-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+    camera.position.set(0, 4.5, 9.5);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 3;
+    controls.maxDistance = 24;
+    controls.target.set(0, 0.6, 0);
+
+    // Pencahayaan Realistis
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.62);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    dirLight.position.set(6, 11, 7);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 1;
+    dirLight.shadow.camera.far = 30;
+    const d = 8;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
+    rimLight.position.set(-7, 4, -6);
+    scene.add(rimLight);
+
+    const warmLight = new THREE.PointLight(0xff6b2b, 0, 14);
+    warmLight.position.set(0, 1.5, 0);
+    scene.add(warmLight);
+
+    // Grup utama tempat objek 3D tiap submodul dirender
+    const simGroup = new THREE.Group();
+    scene.add(simGroup);
+
+    // Koleksi label 3D aktif: [{ id, text, obj, offset: Vector3, styleClass }]
+    let activeLabels3D = [];
+    let sceneObjects = {};
+
+    function clearSimScene() {
+      while (simGroup.children.length > 0) {
+        const child = simGroup.children[0];
+        simGroup.remove(child);
+      }
+      activeLabels3D = [];
+      sceneObjects = {};
+      warmLight.intensity = 0;
+      document.getElementById("labels-overlay").innerHTML = '<svg id="label-lines-svg"></svg>';
+    }
+
+    function registerLabel(id, text, targetObj, offset = new THREE.Vector3(0, 1.2, 0), styleClass = "") {
+      const overlay = document.getElementById("labels-overlay");
+      const el = document.createElement("div");
+      el.className = `label-3d ${styleClass}`.trim();
+      el.id = `lbl-${id}`;
+      el.textContent = text;
+      overlay.appendChild(el);
+      activeLabels3D.push({ id, text, obj: targetObj, offset, el });
+    }
+
+    function updateLabelText(id, newText, styleClass = null) {
+      const item = activeLabels3D.find(l => l.id === id);
+      if (item) {
+        item.el.textContent = newText;
+        if (styleClass !== null) {
+          item.el.className = `label-3d ${styleClass}`.trim();
+        }
+      }
+    }
+
+    function resetCameraForSubmodule(subId) {
+      controls.target.set(0, 0.6, 0);
+      if (subId === "19.1") {
+        camera.position.set(0, 4.4, 8.8);
+      } else if (subId === "19.2") {
+        camera.position.set(0, 3.6, 8.6);
+      } else if (subId === "19.3") {
+        camera.position.set(4.8, 3.6, 7.6);
+        controls.target.set(0, 0.3, 0);
+      } else if (subId === "20.1") {
+        camera.position.set(3.8, 3.5, 7.8);
+        controls.target.set(0, 0.8, 0);
+      } else if (subId === "20.2") {
+        camera.position.set(4.2, 3.4, 7.8);
+        controls.target.set(0, 0.7, 0);
+      } else if (subId === "20.3") {
+        camera.position.set(0, 3.4, 9.2);
+      } else if (subId === "21.1") {
+        camera.position.set(4.6, 3.8, 7.6);
+        controls.target.set(0, 0.3, 0);
+      } else if (subId === "21.2") {
+        camera.position.set(0, 2.5, 7.5);
+        controls.target.set(0, 0.2, 0);
+      } else if (subId === "21.3") {
+        camera.position.set(4.6, 3.6, 7.6);
+        controls.target.set(0, 0.2, 0);
+      }
+      controls.update();
+    }
+
+    // =========================================================================
+    // HELPER PEMBUATAN GEOMETRI & WARNA SUHU
+    // =========================================================================
+    function tempToColor(tempC, minC = 0, maxC = 100) {
+      const t = Math.max(0, Math.min(1, (tempC - minC) / (maxC - minC)));
+      const c = new THREE.Color();
+      if (t < 0.5) {
+        c.lerpColors(new THREE.Color(0x2563eb), new THREE.Color(0x38bdf8), t * 2);
+      } else {
+        c.lerpColors(new THREE.Color(0xf59e0b), new THREE.Color(0xef4444), (t - 0.5) * 2);
+      }
+      return c;
+    }
+
+    function createLabTable(width = 9.5, depth = 5.2) {
+      const tableGroup = new THREE.Group();
+      const topGeo = new THREE.BoxGeometry(width, 0.28, depth);
+      const topMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.45,
+        metalness: 0.2
+      });
+      const topMesh = new THREE.Mesh(topGeo, topMat);
+      topMesh.position.y = -0.14;
+      topMesh.receiveShadow = true;
+      tableGroup.add(topMesh);
+
+      const trimGeo = new THREE.BoxGeometry(width + 0.06, 0.06, depth + 0.06);
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+      const trim = new THREE.Mesh(trimGeo, trimMat);
+      trim.position.y = -0.02;
+      tableGroup.add(trim);
+
+      return tableGroup;
+    }
+
+    // =========================================================================
+    // PEMBANGUN ADEGAN 3D UNTUK SETIAP SUBMODUL (9 SUBMODUL)
+    // =========================================================================
+    function buildSubmoduleScene(subId) {
+      clearSimScene();
+      resetCameraForSubmodule(subId);
+
+      // -----------------------------------------------------------------------
+      // 19.1 HUKUM KE-NOL & KESETIMBANGAN TERMAL
+      // -----------------------------------------------------------------------
+      if (subId === "19.1") {
+        simGroup.add(createLabTable(9.2, 4.8));
+
+        const blockGeo = new THREE.BoxGeometry(1.7, 1.3, 1.7);
+        const matA = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35, metalness: 0.3 });
+        const matB = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35, metalness: 0.3 });
+
+        const blockA = new THREE.Mesh(blockGeo, matA);
+        blockA.position.set(-2.3, 0.65, 0);
+        blockA.castShadow = true;
+        blockA.receiveShadow = true;
+        simGroup.add(blockA);
+
+        const blockB = new THREE.Mesh(blockGeo, matB);
+        blockB.position.set(2.3, 0.65, 0);
+        blockB.castShadow = true;
+        blockB.receiveShadow = true;
+        simGroup.add(blockB);
+
+        // Termometer Digital C dengan probe logam
+        const thermoGroup = new THREE.Group();
+        const bodyMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.75, 1.35, 0.25),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.4 })
+        );
+        bodyMesh.position.y = 1.9;
+        bodyMesh.castShadow = true;
+        thermoGroup.add(bodyMesh);
+
+        const screenMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.58, 0.42),
+          new THREE.MeshBasicMaterial({ color: 0x10b981 })
+        );
+        screenMesh.position.set(0, 2.15, 0.13);
+        thermoGroup.add(screenMesh);
+
+        const probeMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.03, 1.3, 16),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 })
+        );
+        probeMesh.position.y = 0.65;
+        probeMesh.castShadow = true;
+        thermoGroup.add(probeMesh);
+
+        thermoGroup.position.set(0, 0.2, 0.9);
+        simGroup.add(thermoGroup);
+
+        // Partikel aliran kalor
+        const pulses = [];
+        const pulseGeo = new THREE.SphereGeometry(0.09, 12, 12);
+        const pulseMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+        for (let i = 0; i < 18; i++) {
+          const p = new THREE.Mesh(pulseGeo, pulseMat);
+          p.visible = false;
+          simGroup.add(p);
+          pulses.push({ mesh: p, phase: i / 18 });
+        }
+
+        sceneObjects = { blockA, blockB, thermoGroup, pulses };
+        registerLabel("bA", `Balok A (${state.s19_1.tA.toFixed(1)}°C)`, blockA, new THREE.Vector3(0, 1.1, 0), "warm-tag");
+        registerLabel("bB", `Balok B (${state.s19_1.tB.toFixed(1)}°C)`, blockB, new THREE.Vector3(0, 1.1, 0), "cool-tag");
+        registerLabel("bC", `Termometer C (${state.s19_1.tC.toFixed(1)}°C)`, thermoGroup, new THREE.Vector3(0, 2.9, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 19.2 PEMUAIAN TERMAL & BIMETAL
+      // -----------------------------------------------------------------------
+      else if (subId === "19.2") {
+        simGroup.add(createLabTable(9.4, 5.0));
+
+        // Mode A: Pelat Logam Berlubang & Kisi Atom 3D
+        const plateGroup = new THREE.Group();
+        const atoms = [];
+        const atomGeo = new THREE.SphereGeometry(0.14, 14, 14);
+        const cols = 9, rows = 9;
+        const spacing = 0.42;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const dx = c - (cols - 1) / 2;
+            const dy = r - (rows - 1) / 2;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            // Lubang di tengah pelat (dist < 1.65)
+            if (dist < 1.65) continue;
+
+            const isRim = dist < 2.35;
+            const mat = new THREE.MeshStandardMaterial({
+              color: isRim ? 0xf59e0b : 0x38bdf8,
+              roughness: 0.3,
+              metalness: 0.6
+            });
+            const m = new THREE.Mesh(atomGeo, mat);
+            m.position.set(dx * spacing, dy * spacing + 2.1, 0);
+            m.castShadow = true;
+            plateGroup.add(m);
+            atoms.push({
+              mesh: m,
+              bx: dx * spacing,
+              by: dy * spacing,
+              phaseX: Math.random() * Math.PI * 2,
+              phaseY: Math.random() * Math.PI * 2,
+              phaseZ: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        // Cincin penunjuk diameter lubang
+        const holeRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.65 * spacing * 0.82, 0.028, 12, 48),
+          new THREE.MeshBasicMaterial({ color: 0xfde047 })
+        );
+        holeRing.position.set(0, 2.1, 0.16);
+        plateGroup.add(holeRing);
+        simGroup.add(plateGroup);
+
+        // Mode B: Strip Bimetal Kuningan-Baja dalam Termostat
+        const bimetalGroup = new THREE.Group();
+        bimetalGroup.visible = false;
+
+        // Dudukan penjepit kiri
+        const clamp = new THREE.Mesh(
+          new THREE.BoxGeometry(0.7, 1.3, 1.2),
+          new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6, roughness: 0.3 })
+        );
+        clamp.position.set(-2.6, 1.6, 0);
+        clamp.castShadow = true;
+        bimetalGroup.add(clamp);
+
+        // Kontak listrik kanan
+        const contactTop = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x7f1d1d })
+        );
+        contactTop.position.set(2.35, 2.55, 0);
+        bimetalGroup.add(contactTop);
+
+        const contactBot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x1e3a8a })
+        );
+        contactBot.position.set(2.35, 0.75, 0);
+        bimetalGroup.add(contactBot);
+
+        // Segmen bimetal (20 segmen berantai)
+        const segCount = 24;
+        const brassSegs = [];
+        const steelSegs = [];
+        const segLen = 4.6 / segCount;
+        const brassMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.75, roughness: 0.25 });
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
+
+        for (let i = 0; i < segCount; i++) {
+          const bMesh = new THREE.Mesh(new THREE.BoxGeometry(segLen * 1.02, 0.11, 0.75), brassMat);
+          const sMesh = new THREE.Mesh(new THREE.BoxGeometry(segLen * 1.02, 0.11, 0.75), steelMat);
+          bMesh.castShadow = true;
+          sMesh.castShadow = true;
+          bimetalGroup.add(bMesh);
+          bimetalGroup.add(sMesh);
+          brassSegs.push(bMesh);
+          steelSegs.push(sMesh);
+        }
+
+        simGroup.add(bimetalGroup);
+
+        sceneObjects = { plateGroup, atoms, holeRing, bimetalGroup, brassSegs, steelSegs, contactTop, contactBot };
+        registerLabel("pHole", "Lubang Memuai Saat Dipanaskan", holeRing, new THREE.Vector3(0, 1.35, 0), "warm-tag");
+        registerLabel("biBrass", "Kuningan (α = 19×10⁻⁶/°C)", contactTop, new THREE.Vector3(-2.4, 0.55, 0), "warm-tag");
+        registerLabel("biSteel", "Baja (α = 11×10⁻⁶/°C)", contactBot, new THREE.Vector3(-2.4, -0.45, 0), "cool-tag");
+      }
+
+      // -----------------------------------------------------------------------
+      // 19.3 ANOMALI AIR (0°C - 10°C)
+      // -----------------------------------------------------------------------
+      else if (subId === "19.3") {
+        // Kolom penampang danau 3D transparan
+        const tankW = 3.8, tankH = 4.2, tankD = 3.2;
+
+        // Dinding kaca tangki
+        const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(tankW, tankH, tankD));
+        const frameLines = new THREE.LineSegments(frameGeo, new THREE.LineBasicMaterial({ color: 0x7dd3fc }));
+        frameLines.position.y = 0.6;
+        simGroup.add(frameLines);
+
+        // 5 Lapisan air horizontal dari permukaan ke dasar
+        const layerMeshes = [];
+        const layerH = (tankH - 0.3) / 5;
+        for (let i = 0; i < 5; i++) {
+          const mat = new THREE.MeshPhysicalMaterial({
+            color: 0x0284c7,
+            transparent: true,
+            opacity: 0.52,
+            roughness: 0.15,
+            metalness: 0.05
+          });
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(tankW - 0.08, layerH - 0.02, tankD - 0.08), mat);
+          mesh.position.y = (0.6 + tankH / 2 - 0.25) - (i + 0.5) * layerH;
+          simGroup.add(mesh);
+          layerMeshes.push(mesh);
+        }
+
+        // Lapisan Es Kristal 3D di permukaan atas
+        const iceMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(tankW - 0.04, 0.28, tankD - 0.04),
+          new THREE.MeshStandardMaterial({
+            color: 0xe0f2fe,
+            emissive: 0x38bdf8,
+            emissiveIntensity: 0.25,
+            roughness: 0.2,
+            transparent: true,
+            opacity: 0.88
+          })
+        );
+        iceMesh.position.y = 0.6 + tankH / 2 - 0.14;
+        iceMesh.visible = false;
+        simGroup.add(iceMesh);
+
+        // Partikel konveksi dalam danau
+        const convParticles = [];
+        const pGeo = new THREE.SphereGeometry(0.075, 10, 10);
+        for (let i = 0; i < 24; i++) {
+          const pm = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
+          pm.position.set(
+            (Math.random() - 0.5) * (tankW - 0.6),
+            -1.2 + Math.random() * 3.4,
+            (Math.random() - 0.5) * (tankD - 0.6)
+          );
+          simGroup.add(pm);
+          convParticles.push({ mesh: pm, angle: (i / 24) * Math.PI * 2, side: i % 2 === 0 ? 1 : -1 });
+        }
+
+        sceneObjects = { layerMeshes, iceMesh, convParticles };
+        registerLabel("lakeSurf", "Permukaan Danau", iceMesh, new THREE.Vector3(0, 0.45, 0), "cool-tag");
+        registerLabel("lakeBot", "Dasar Danau (T ≈ 4,0°C)", layerMeshes[4], new THREE.Vector3(0, -0.35, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.1 PERUBAHAN FASE & KALOR LATEN
+      // -----------------------------------------------------------------------
+      else if (subId === "20.1") {
+        // Dudukan Pemanas Elektrik
+        const heaterBase = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.75, 1.95, 0.45, 32),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.4 })
+        );
+        heaterBase.position.y = -1.3;
+        heaterBase.castShadow = true;
+        simGroup.add(heaterBase);
+
+        const coil = new THREE.Mesh(
+          new THREE.TorusGeometry(1.15, 0.11, 14, 40),
+          new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.9 })
+        );
+        coil.rotation.x = Math.PI / 2;
+        coil.position.y = -1.02;
+        simGroup.add(coil);
+
+        // Silinder Kaca Transparan
+        const cylH = 4.2, cylR = 1.45;
+        const glassCyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(cylR, cylR, cylH, 32, 1, true),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xbae6fd,
+            transparent: true,
+            opacity: 0.24,
+            roughness: 0.1,
+            side: THREE.DoubleSide
+          })
+        );
+        glassCyl.position.y = 1.1;
+        simGroup.add(glassCyl);
+
+        // Piston Penutup Atas yang dapat naik saat menjadi uap
+        const piston = new THREE.Mesh(
+          new THREE.CylinderGeometry(cylR - 0.04, cylR - 0.04, 0.22, 32),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.25 })
+        );
+        piston.position.y = 1.2;
+        simGroup.add(piston);
+
+        // Volume Air Cair
+        const waterMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(cylR - 0.06, cylR - 0.06, 1.35, 32),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x0ea5e9,
+            transparent: true,
+            opacity: 0.62,
+            roughness: 0.15
+          })
+        );
+        waterMesh.position.y = -0.32;
+        simGroup.add(waterMesh);
+
+        // Kubus-kubus Es Kristal
+        const iceCubes = [];
+        const cubeGeo = new THREE.BoxGeometry(0.58, 0.58, 0.58);
+        const cubeMat = new THREE.MeshStandardMaterial({
+          color: 0xe0f2fe,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.22,
+          transparent: true,
+          opacity: 0.92
+        });
+        const offsets = [
+          [-0.45, -0.55, -0.35], [0.45, -0.55, -0.35],
+          [-0.45, -0.55, 0.35],  [0.45, -0.55, 0.35],
+          [0, 0.02, 0]
+        ];
+        offsets.forEach(([x, y, z]) => {
+          const m = new THREE.Mesh(cubeGeo, cubeMat);
+          m.position.set(x, y, z);
+          simGroup.add(m);
+          iceCubes.push({ mesh: m, basePos: new THREE.Vector3(x, y, z) });
+        });
+
+        // Molekul / Gelembung Uap
+        const vaporMols = [];
+        const vGeo = new THREE.SphereGeometry(0.08, 10, 10);
+        const vMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+        for (let i = 0; i < 36; i++) {
+          const m = new THREE.Mesh(vGeo, vMat);
+          m.visible = false;
+          simGroup.add(m);
+          vaporMols.push({
+            mesh: m,
+            vx: (Math.random() - 0.5) * 2.5,
+            vy: 1 + Math.random() * 2,
+            vz: (Math.random() - 0.5) * 2.5
+          });
+        }
+
+        warmLight.position.set(0, -0.8, 0);
+        warmLight.intensity = 1.6;
+
+        sceneObjects = { coil, piston, waterMesh, iceCubes, vaporMols };
+        registerLabel("pHeater", "Pemanas Elektrik (Q masuk)", coil, new THREE.Vector3(1.5, -0.1, 0), "warm-tag");
+        registerLabel("pSample", "1,00 g H₂O", waterMesh, new THREE.Vector3(0, 0.3, 0));
+        registerLabel("pPiston", "Piston Bebas (P = 1 atm)", piston, new THREE.Vector3(0, 0.35, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.2 PROSES GAS & DIAGRAM PV
+      // -----------------------------------------------------------------------
+      else if (subId === "20.2") {
+        // Reservoir Termal Bawah
+        const reservoir = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.8, 1.9, 0.4, 32),
+          new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x9a3412, emissiveIntensity: 0.6 })
+        );
+        reservoir.position.y = -1.35;
+        simGroup.add(reservoir);
+
+        // Dinding Silinder
+        const cylR = 1.5, cylH = 4.4;
+        const cylMat = new THREE.MeshPhysicalMaterial({
+          color: 0x93c5fd,
+          transparent: true,
+          opacity: 0.24,
+          roughness: 0.1,
+          side: THREE.DoubleSide
+        });
+        const cylinder = new THREE.Mesh(new THREE.CylinderGeometry(cylR, cylR, cylH, 32, 1, true), cylMat);
+        cylinder.position.y = 1.05;
+        simGroup.add(cylinder);
+
+        // Piston Bergerak + Batang
+        const pistonGroup = new THREE.Group();
+        const disc = new THREE.Mesh(
+          new THREE.CylinderGeometry(cylR - 0.03, cylR - 0.03, 0.25, 32),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.75, roughness: 0.25 })
+        );
+        const rod = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.14, 1.6, 16),
+          new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8, roughness: 0.3 })
+        );
+        rod.position.y = 0.85;
+        pistonGroup.add(disc, rod);
+        pistonGroup.position.y = 0.8;
+        simGroup.add(pistonGroup);
+
+        // Partikel Gas Ideal di dalam Silinder
+        const gasParticles = [];
+        const pGeo = new THREE.SphereGeometry(0.085, 10, 10);
+        for (let i = 0; i < 42; i++) {
+          const mat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1, emissiveIntensity: 0.4 });
+          const m = new THREE.Mesh(pGeo, mat);
+          const ang = Math.random() * Math.PI * 2;
+          const rad = Math.random() * (cylR - 0.25);
+          m.position.set(Math.cos(ang) * rad, -0.8 + Math.random() * 1.4, Math.sin(ang) * rad);
+          simGroup.add(m);
+          gasParticles.push({
+            mesh: m,
+            vx: (Math.random() - 0.5) * 3,
+            vy: (Math.random() - 0.5) * 3,
+            vz: (Math.random() - 0.5) * 3
+          });
+        }
+
+        sceneObjects = { reservoir, cylinder, cylMat, pistonGroup, gasParticles, cylR };
+        registerLabel("pvPiston", "Piston (V)", pistonGroup, new THREE.Vector3(0, 1.3, 0));
+        registerLabel("pvRes", "Reservoir / Isolator", reservoir, new THREE.Vector3(1.6, 0, 0), "warm-tag");
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.3 KONDUKSI, KONVEKSI & RADIASI
+      // -----------------------------------------------------------------------
+      else if (subId === "20.3") {
+        // Group 1: Konduksi
+        const condGroup = new THREE.Group();
+        const hotRes = new THREE.Mesh(
+          new THREE.BoxGeometry(0.8, 3.0, 2.8),
+          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.5 })
+        );
+        hotRes.position.set(-2.6, 1.3, 0);
+        condGroup.add(hotRes);
+
+        const coldRes = new THREE.Mesh(
+          new THREE.BoxGeometry(0.8, 3.0, 2.8),
+          new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1e3a8a, emissiveIntensity: 0.5 })
+        );
+        coldRes.position.set(2.6, 1.3, 0);
+        condGroup.add(coldRes);
+
+        // Pelat 1 & Pelat 2 dengan segmen gradien warna
+        const slab1Segs = [], slab2Segs = [];
+        for (let i = 0; i < 6; i++) {
+          const m1 = new THREE.Mesh(
+            new THREE.BoxGeometry(2.2 / 6, 2.6, 2.4),
+            new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35 })
+          );
+          m1.position.set(-2.2 + (i + 0.5) * (2.2 / 6), 1.3, 0);
+          condGroup.add(m1);
+          slab1Segs.push(m1);
+
+          const m2 = new THREE.Mesh(
+            new THREE.BoxGeometry(2.2 / 6, 2.6, 2.4),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35 })
+          );
+          m2.position.set(0 + (i + 0.5) * (2.2 / 6), 1.3, 0);
+          condGroup.add(m2);
+          slab2Segs.push(m2);
+        }
+        simGroup.add(condGroup);
+
+        // Group 2: Konveksi Ruangan 3D
+        const convGroup = new THREE.Group();
+        convGroup.visible = false;
+        const roomEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(6.2, 3.6, 3.2)),
+          new THREE.LineBasicMaterial({ color: 0x64748b })
+        );
+        roomEdges.position.y = 1.4;
+        convGroup.add(roomEdges);
+
+        const radiator = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 1.2, 2.2),
+          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 0.7 })
+        );
+        radiator.position.set(-2.6, 0.35, 0);
+        convGroup.add(radiator);
+
+        const windowPane = new THREE.Mesh(
+          new THREE.BoxGeometry(0.15, 1.7, 2.2),
+          new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45 })
+        );
+        windowPane.position.set(3.0, 1.7, 0);
+        convGroup.add(windowPane);
+
+        const airParcels = [];
+        const aGeo = new THREE.SphereGeometry(0.11, 10, 10);
+        for (let i = 0; i < 36; i++) {
+          const m = new THREE.Mesh(aGeo, new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+          convGroup.add(m);
+          airParcels.push({ mesh: m, t: i / 36, zOff: ((i % 5) - 2) * 0.45 });
+        }
+        simGroup.add(convGroup);
+
+        // Group 3: Radiasi Benda Hitam
+        const radGroup = new THREE.Group();
+        radGroup.visible = false;
+        const starSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(1.15, 36, 36),
+          new THREE.MeshStandardMaterial({
+            color: 0xff5500,
+            emissive: 0xff4500,
+            emissiveIntensity: 1.2,
+            roughness: 0.4
+          })
+        );
+        starSphere.position.y = 1.2;
+        radGroup.add(starSphere);
+
+        const photons = [];
+        const phGeo = new THREE.SphereGeometry(0.065, 8, 8);
+        for (let i = 0; i < 48; i++) {
+          const theta = Math.acos(2 * Math.random() - 1);
+          const phi = Math.random() * Math.PI * 2;
+          const dir = new THREE.Vector3(
+            Math.sin(theta) * Math.cos(phi),
+            Math.sin(theta) * Math.sin(phi),
+            Math.cos(theta)
+          );
+          const m = new THREE.Mesh(phGeo, new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          radGroup.add(m);
+          photons.push({ mesh: m, dir, dist: 1.2 + Math.random() * 3.0 });
+        }
+        simGroup.add(radGroup);
+
+        sceneObjects = {
+          condGroup, hotRes, coldRes, slab1Segs, slab2Segs,
+          convGroup, radiator, windowPane, airParcels,
+          radGroup, starSphere, photons
+        };
+        registerLabel("tHot", "Reservoir Panas (T_h)", hotRes, new THREE.Vector3(0, 1.85, 0), "warm-tag");
+        registerLabel("tCold", "Reservoir Dingin (T_c)", coldRes, new THREE.Vector3(0, 1.85, 0), "cool-tag");
+        registerLabel("tMid", "Antarmuka (T)", slab2Segs[0], new THREE.Vector3(-0.18, 1.75, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.1 TUMBUKAN MOLEKUL & TEKANAN
+      // -----------------------------------------------------------------------
+      else if (subId === "21.1") {
+        const baseSize = 3.6;
+        const boxGroup = new THREE.Group();
+        boxGroup.position.y = 0.5;
+
+        const boxEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(baseSize, baseSize, baseSize)),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+        );
+        boxGroup.add(boxEdges);
+
+        // Dinding depan transparan yang berkilat saat ditumbuk
+        const frontWallMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.08,
+          side: THREE.DoubleSide
+        });
+        const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(baseSize, baseSize), frontWallMat);
+        frontWall.position.z = baseSize / 2;
+        boxGroup.add(frontWall);
+
+        // Molekul gas ideal di dalam kubus
+        const mols = [];
+        const mGeo = new THREE.SphereGeometry(0.11, 12, 12);
+        for (let i = 0; i < 45; i++) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: GAS_DATA[state.s21_1.gas].color,
+            roughness: 0.25,
+            metalness: 0.2
+          });
+          const m = new THREE.Mesh(mGeo, mat);
+          m.position.set(
+            (Math.random() - 0.5) * (baseSize - 0.4),
+            (Math.random() - 0.5) * (baseSize - 0.4),
+            (Math.random() - 0.5) * (baseSize - 0.4)
+          );
+          boxGroup.add(m);
+
+          // Arah kecepatan acak satuan
+          const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+          mols.push({ mesh: m, dir: v, speedFactor: 0.65 + Math.random() * 0.7 });
+        }
+
+        simGroup.add(boxGroup);
+        sceneObjects = { boxGroup, frontWallMat, mols, baseSize };
+        registerLabel("boxWall", "Dinding Sensor Tekanan (P)", frontWall, new THREE.Vector3(0, 1.95, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.2 EKIPARTISI ENERGI MOLEKUL
+      // -----------------------------------------------------------------------
+      else if (subId === "21.2") {
+        // Molekul Monoatomik (1 Bola)
+        const monoGroup = new THREE.Group();
+        const monoAtom = new THREE.Mesh(
+          new THREE.SphereGeometry(0.85, 32, 32),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.3 })
+        );
+        monoGroup.add(monoAtom);
+        simGroup.add(monoGroup);
+
+        // Molekul Diatomik (2 Bola + Pegas Vibrasi)
+        const diaGroup = new THREE.Group();
+        diaGroup.visible = false;
+
+        const atom1 = new THREE.Mesh(
+          new THREE.SphereGeometry(0.68, 32, 32),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25, metalness: 0.3 })
+        );
+        atom1.position.x = -1.25;
+
+        const atom2 = new THREE.Mesh(
+          new THREE.SphereGeometry(0.68, 32, 32),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25, metalness: 0.3 })
+        );
+        atom2.position.x = 1.25;
+
+        // Pegas penghubung (silinder fleksibel + cincin ulir)
+        const springRod = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.14, 2.5, 16),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 })
+        );
+        springRod.rotation.z = Math.PI / 2;
+
+        // Sumbu rotasi putus-putus
+        const axisY = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.025, 0.025, 3.4, 8),
+          new THREE.MeshBasicMaterial({ color: 0x64748b })
+        );
+
+        diaGroup.add(atom1, atom2, springRod, axisY);
+        simGroup.add(diaGroup);
+
+        sceneObjects = { monoGroup, diaGroup, atom1, atom2, springRod };
+        registerLabel("molMode", "Derajat Kebebasan Aktif", diaGroup, new THREE.Vector3(0, 1.85, 0));
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.3 DISTRIBUSI KELAJUAN MAXWELL
+      // -----------------------------------------------------------------------
+      else if (subId === "21.3") {
+        const boxSize = 4.2;
+        const boxEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(boxSize, boxSize, boxSize)),
+          new THREE.LineBasicMaterial({ color: 0x475569 })
+        );
+        boxEdges.position.y = 0.4;
+        simGroup.add(boxEdges);
+
+        // 130 Molekul dengan kelajuan mengikuti sampel distribusi Maxwell-Boltzmann
+        const mols = [];
+        const mGeo = new THREE.SphereGeometry(0.075, 10, 10);
+
+        // Box-Muller untuk sampel normal 3D -> menghasilkan distribusi Maxwell sejati!
+        function randNormal() {
+          let u = 0, v = 0;
+          while (u === 0) u = Math.random();
+          while (v === 0) v = Math.random();
+          return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        for (let i = 0; i < 130; i++) {
+          const vx = randNormal();
+          const vy = randNormal();
+          const vz = randNormal();
+          const vNorm = Math.sqrt(vx * vx + vy * vy + vz * vz); // mean ~ 1.596
+
+          const mat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+          const m = new THREE.Mesh(mGeo, mat);
+          m.position.set(
+            (Math.random() - 0.5) * (boxSize - 0.3),
+            0.4 + (Math.random() - 0.5) * (boxSize - 0.3),
+            (Math.random() - 0.5) * (boxSize - 0.3)
+          );
+          simGroup.add(m);
+          mols.push({ mesh: m, vx, vy, vz, vNorm });
+        }
+
+        sceneObjects = { boxEdges, mols, boxSize };
+        registerLabel("maxLegend", "Biru: Lambat | Hijau: Sedang | Merah: Cepat", boxEdges, new THREE.Vector3(0, 2.35, 0));
+      }
+    }
+
+    // =========================================================================
+    // PEMBARUAN FISIKA & ANIMASI TIAP FRAME
+    // =========================================================================
+    function updateSimulation(dt) {
+      const subId = state.subId;
+
+      // -----------------------------------------------------------------------
+      // 19.1 HUKUM KE-NOL
+      // -----------------------------------------------------------------------
+      if (subId === "19.1") {
+        const s = state.s19_1;
+        const { blockA, blockB, thermoGroup, pulses } = sceneObjects;
+
+        blockA.material.color.copy(tempToColor(s.tA, 0, 100));
+        blockB.material.color.copy(tempToColor(s.tB, 0, 100));
+
+        let targetThermoPos = new THREE.Vector3(0, 0.2, 0.9);
+        let targetBlockAPos = new THREE.Vector3(-2.3, 0.65, 0);
+        let targetBlockBPos = new THREE.Vector3(2.3, 0.65, 0);
+        let flowFrom = null, flowTo = null, deltaT = 0;
+
+        if (s.probeMode === "A") {
+          targetThermoPos.set(-2.3, 1.32, 0);
+          s.tC += (s.tA - s.tC) * Math.min(1, dt * 2.2);
+          deltaT = s.tA - s.tC;
+          if (Math.abs(deltaT) > 0.3) {
+            flowFrom = deltaT > 0 ? new THREE.Vector3(-2.3, 0.9, 0) : new THREE.Vector3(-2.3, 2.0, 0);
+            flowTo   = deltaT > 0 ? new THREE.Vector3(-2.3, 2.0, 0) : new THREE.Vector3(-2.3, 0.9, 0);
+          }
+        } else if (s.probeMode === "B") {
+          targetThermoPos.set(2.3, 1.32, 0);
+          s.tC += (s.tB - s.tC) * Math.min(1, dt * 2.2);
+          deltaT = s.tB - s.tC;
+          if (Math.abs(deltaT) > 0.3) {
+            flowFrom = deltaT > 0 ? new THREE.Vector3(2.3, 0.9, 0) : new THREE.Vector3(2.3, 2.0, 0);
+            flowTo   = deltaT > 0 ? new THREE.Vector3(2.3, 2.0, 0) : new THREE.Vector3(2.3, 0.9, 0);
+          }
+        } else if (s.probeMode === "AB") {
+          targetBlockAPos.set(-0.86, 0.65, 0);
+          targetBlockBPos.set(0.86, 0.65, 0);
+          targetThermoPos.set(0, 1.32, 0);
+          const avg = (s.tA + s.tB) * 0.5;
+          deltaT = s.tA - s.tB;
+          s.tA += (avg - s.tA) * Math.min(1, dt * 0.85);
+          s.tB += (avg - s.tB) * Math.min(1, dt * 0.85);
+          s.tC += (avg - s.tC) * Math.min(1, dt * 1.4);
+
+          if (Math.abs(deltaT) > 0.3) {
+            flowFrom = deltaT > 0 ? new THREE.Vector3(-1.3, 0.75, 0) : new THREE.Vector3(1.3, 0.75, 0);
+            flowTo   = deltaT > 0 ? new THREE.Vector3(1.3, 0.75, 0) : new THREE.Vector3(-1.3, 0.75, 0);
+          }
+        }
+
+        thermoGroup.position.lerp(targetThermoPos, 0.12);
+        blockA.position.lerp(targetBlockAPos, 0.12);
+        blockB.position.lerp(targetBlockBPos, 0.12);
+
+        pulses.forEach((p, idx) => {
+          if (flowFrom && flowTo) {
+            p.mesh.visible = true;
+            p.phase = (p.phase + dt * 0.75) % 1;
+            p.mesh.position.lerpVectors(flowFrom, flowTo, p.phase);
+            p.mesh.position.y += Math.sin(p.phase * Math.PI * 2 + idx) * 0.14;
+            p.mesh.position.z += Math.cos(p.phase * Math.PI * 2 + idx) * 0.14;
+          } else {
+            p.mesh.visible = false;
+          }
+        });
+
+        updateLabelText("bA", `Balok A (${s.tA.toFixed(1)}°C)`, s.tA >= 50 ? "warm-tag" : "cool-tag");
+        updateLabelText("bB", `Balok B (${s.tB.toFixed(1)}°C)`, s.tB >= 50 ? "warm-tag" : "cool-tag");
+        updateLabelText("bC", `Termometer C (${s.tC.toFixed(1)}°C)`);
+
+        const status = Math.abs(s.tA - s.tB) < 0.35 && s.probeMode === "AB"
+          ? "Kesetimbangan Termal Tercapai (Q_neto = 0)"
+          : `Mode: ${s.probeMode === "none" ? "Terpisah" : s.probeMode === "AB" ? "Kontak Langsung A–B" : "Probe di Balok " + s.probeMode}`;
+        document.getElementById("stage-status-badge").textContent = status;
+
+        updateRightData([
+          { label: "Suhu Balok A (T_A)", val: `${s.tA.toFixed(1)} °C` },
+          { label: "Suhu Balok B (T_B)", val: `${s.tB.toFixed(1)} °C` },
+          { label: "Pembacaan C (T_C)", val: `${s.tC.toFixed(1)} °C` },
+          { label: "Selisih |T_A − T_B|", val: `${Math.abs(s.tA - s.tB).toFixed(1)} °C` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 19.2 PEMUAIAN TERMAL & BIMETAL
+      // -----------------------------------------------------------------------
+      else if (subId === "19.2") {
+        const s = state.s19_2;
+        const { plateGroup, atoms, holeRing, bimetalGroup, brassSegs, steelSegs, contactTop, contactBot } = sceneObjects;
+        const dT = s.temp - 25;
+        const alphaMap = { kuningan: 19e-6, aluminium: 24e-6, baja: 11e-6 };
+        const alpha = alphaMap[s.material];
+
+        // Faktor pembesaran visual (eksagerasi agar jelas terlihat di 3D)
+        const visualScale = 1 + dT * (alpha / 19e-6) * 0.00095;
+        const amp = 0.012 + Math.max(0, (s.temp + 50) / 550) * 0.055;
+
+        plateGroup.visible = s.mode === "plate";
+        bimetalGroup.visible = s.mode === "bimetal";
+
+        document.getElementById("lbl-pHole").style.display = (state.showLabels && s.mode === "plate") ? "block" : "none";
+        document.getElementById("lbl-biBrass").style.display = (state.showLabels && s.mode === "bimetal") ? "block" : "none";
+        document.getElementById("lbl-biSteel").style.display = (state.showLabels && s.mode === "bimetal") ? "block" : "none";
+
+        if (s.mode === "plate") {
+          const atomCol = tempToColor(s.temp, -50, 500);
+          atoms.forEach(a => {
+            const vibX = Math.sin(state.simTime * 22 + a.phaseX) * amp;
+            const vibY = Math.cos(state.simTime * 24 + a.phaseY) * amp;
+            const vibZ = Math.sin(state.simTime * 20 + a.phaseZ) * amp * 0.6;
+            a.mesh.position.set(a.bx * visualScale + vibX, 2.1 + a.by * visualScale + vibY, vibZ);
+            a.mesh.material.color.lerp(atomCol, 0.15);
+          });
+          holeRing.scale.set(visualScale, visualScale, 1);
+          updateLabelText("pHole", `Diameter Lubang: ${(100 * (1 + alpha * dT)).toFixed(3)}% D₀`, dT >= 0 ? "warm-tag" : "cool-tag");
+        } else {
+          // Kelengkungan bimetal proporsional terhadap (α_kuningan - α_baja) * ΔT
+          const curvature = dT * 0.0022; // rad per unit panjang
+          const segCount = brassSegs.length;
+          const totalL = 4.6;
+          const segL = totalL / segCount;
+          let x = -2.25, y = 1.65, angle = 0;
+
+          for (let i = 0; i < segCount; i++) {
+            const midAngle = angle + curvature * segL * 0.5;
+            const nx = -Math.sin(midAngle);
+            const ny = Math.cos(midAngle);
+            const cx = x + Math.cos(midAngle) * (segL * 0.5);
+            const cy = y + Math.sin(midAngle) * (segL * 0.5);
+
+            // Kuningan di sisi bawah sehingga saat dipanaskan (memuai lebih besar) melengkung ke atas
+            brassSegs[i].position.set(cx - nx * 0.056, cy - ny * 0.056, 0);
+            brassSegs[i].rotation.z = midAngle;
+
+            steelSegs[i].position.set(cx + nx * 0.056, cy + ny * 0.056, 0);
+            steelSegs[i].rotation.z = midAngle;
+
+            x += Math.cos(midAngle) * segL;
+            y += Math.sin(midAngle) * segL;
+            angle += curvature * segL;
+          }
+
+          contactTop.material.emissiveIntensity = y > 2.45 ? 1.8 : 0.2;
+          contactBot.material.emissiveIntensity = y < 0.85 ? 1.8 : 0.2;
+        }
+
+        const pctExp = alpha * dT * 100;
+        document.getElementById("stage-status-badge").textContent =
+          s.mode === "plate" ? `Pelat ${s.material.toUpperCase()} (${s.temp}°C)` : `Termostat Bimetal (${s.temp}°C)`;
+
+        updateRightData([
+          { label: "Suhu Benda (T)", val: `${s.temp} °C (ΔT=${dT >= 0 ? "+" : ""}${dT}°C)` },
+          { label: "Koefisien Muai (α)", val: `${(alpha * 1e6).toFixed(0)} ×10⁻⁶ /°C` },
+          { label: "Regangan (ΔL/L₀)", val: `${pctExp >= 0 ? "+" : ""}${pctExp.toFixed(3)} %` },
+          { label: "Pemuaian Luas (ΔA/A₀)", val: `${(2 * pctExp) >= 0 ? "+" : ""}${(2 * pctExp).toFixed(3)} %` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 19.3 ANOMALI AIR (0°C - 10°C)
+      // -----------------------------------------------------------------------
+      else if (subId === "19.3") {
+        const s = state.s19_3;
+        const { layerMeshes, iceMesh, convParticles } = sceneObjects;
+
+        // Model distribusi suhu 5 lapisan danau terhadap suhu udara permukaan
+        const surfT = s.airTemp;
+        let layerTemps = [];
+        if (surfT >= 4.0) {
+          // Konveksi penuh sampai seluruh danau mendingin seragam menuju 4°C
+          const mix = surfT;
+          layerTemps = [mix, mix + 0.1, mix + 0.15, mix + 0.2, Math.max(4.0, mix + 0.25)];
+        } else {
+          // Stratifikasi terbalik: permukaan 0..4°C mengapung di atas dasar 4°C
+          layerTemps = [
+            surfT,
+            surfT + (4.0 - surfT) * 0.35,
+            surfT + (4.0 - surfT) * 0.68,
+            surfT + (4.0 - surfT) * 0.90,
+            4.0
+          ];
+        }
+
+        layerMeshes.forEach((m, idx) => {
+          const tL = layerTemps[idx];
+          const col = new THREE.Color();
+          if (tL <= 4.0) {
+            col.lerpColors(new THREE.Color(0xbae6fd), new THREE.Color(0x0284c7), tL / 4.0);
+          } else {
+            col.lerpColors(new THREE.Color(0x0284c7), new THREE.Color(0x0ea5e9), (tL - 4.0) / 6.0);
+          }
+          m.material.color.copy(col);
+        });
+
+        // Lapisan es muncul jika suhu permukaan <= 0.5°C
+        if (surfT <= 0.5) {
+          iceMesh.visible = true;
+          const thick = 0.15 + (0.5 - surfT) * 0.6;
+          iceMesh.scale.y = thick / 0.28;
+        } else {
+          iceMesh.visible = false;
+        }
+
+        // Konveksi aktif kuat pada 4°C < T <= 10°C, melambat saat < 4°C
+        const convSpeed = surfT > 4.05 ? 1.35 : 0.15;
+        convParticles.forEach(p => {
+          p.angle += dt * convSpeed;
+          const rx = 0.75 * p.side;
+          const x = rx + Math.cos(p.angle) * 0.65 * p.side;
+          const y = 0.5 + Math.sin(p.angle) * 1.45;
+          p.mesh.position.x = x;
+          p.mesh.position.y = y;
+        });
+
+        // Rumus empiris densitas air (g/cm^3) sekitar 4°C
+        const rhoSurf = surfT <= 0
+          ? 0.9167 // Es padat
+          : 1.0000 - 6.8e-6 * Math.pow(surfT - 4.0, 2);
+
+        updateLabelText("lakeSurf", surfT <= 0 ? `Lapisan Es (0,0°C)` : `Permukaan (${surfT.toFixed(1)}°C)`, "cool-tag");
+        updateLabelText("lakeBot", `Dasar Danau (${layerTemps[4].toFixed(1)}°C)`);
+
+        document.getElementById("stage-status-badge").textContent =
+          surfT <= 0 ? "Permukaan Membeku — Dasar Tetap 4,0°C"
+          : surfT < 4 ? "Stratifikasi Stabil (Air Dingin Mengapung)"
+          : "Konveksi Vertikal Aktif (Air Rapat Tenggelam)";
+
+        updateRightData([
+          { label: "Suhu Permukaan", val: `${surfT.toFixed(1)} °C` },
+          { label: "Suhu Dasar Danau", val: `${layerTemps[4].toFixed(1)} °C` },
+          { label: "Massa Jenis Permukaan", val: `${rhoSurf.toFixed(5)} g/cm³` },
+          { label: "Status Konveksi", val: surfT > 4.05 ? "Aktif (Turun)" : "Tahan / Beku Atas" }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.1 PERUBAHAN FASE & KALOR LATEN (1,00 g H2O)
+      // -----------------------------------------------------------------------
+      else if (subId === "20.1") {
+        const s = state.s20_1;
+        const { coil, piston, waterMesh, iceCubes, vaporMols } = sceneObjects;
+
+        // Tahapan untuk m = 1.00 g H2O:
+        // A: -30°C -> 0°C : Q1 = 1 * 2.09 * 30 = 62.7 J
+        // B: Lebur 0°C    : Q2 = 62.7 + 333 = 395.7 J
+        // C: 0°C -> 100°C : Q3 = 395.7 + 1 * 4.186 * 100 = 814.3 J
+        // D: Uap 100°C    : Q4 = 814.3 + 2260 = 3074.3 J
+        // E: 100°C->120°C : Q5 = 3074.3 + 1 * 2.01 * 20 = 3114.5 J
+        const Q1 = 62.7, Q2 = 395.7, Q3 = 814.3, Q4 = 3074.3, Q5 = 3114.5;
+
+        if (s.autoHeat) {
+          s.heatAdded = Math.min(Q5, s.heatAdded + s.heatingRate * dt);
+        }
+
+        const Q = s.heatAdded;
+        let tempC = 0, phaseName = "", stageChar = "A", iceFrac = 0, waterFrac = 0, steamFrac = 0;
+
+        if (Q <= Q1) {
+          stageChar = "A";
+          tempC = -30 + (Q / Q1) * 30;
+          phaseName = "Es Padat";
+          iceFrac = 1;
+        } else if (Q <= Q2) {
+          stageChar = "B";
+          tempC = 0;
+          const f = (Q - Q1) / (Q2 - Q1);
+          phaseName = "Peleburan (Es + Air)";
+          iceFrac = 1 - f;
+          waterFrac = f;
+        } else if (Q <= Q3) {
+          stageChar = "C";
+          tempC = ((Q - Q2) / (Q3 - Q2)) * 100;
+          phaseName = "Air Cair";
+          waterFrac = 1;
+        } else if (Q <= Q4) {
+          stageChar = "D";
+          tempC = 100;
+          const f = (Q - Q3) / (Q4 - Q3);
+          phaseName = "Pendidihan (Air + Uap)";
+          waterFrac = 1 - f;
+          steamFrac = f;
+        } else {
+          stageChar = "E";
+          tempC = 100 + ((Q - Q4) / (Q5 - Q4)) * 20;
+          phaseName = "Uap Air Panas";
+          steamFrac = 1;
+        }
+
+        // Update visual es
+        iceCubes.forEach((c, idx) => {
+          if (iceFrac > 0.02) {
+            c.mesh.visible = true;
+            const sc = Math.cbrt(iceFrac);
+            c.mesh.scale.set(sc, sc, sc);
+            c.mesh.position.y = c.basePos.y + Math.sin(state.simTime * 3 + idx) * 0.02;
+          } else {
+            c.mesh.visible = false;
+          }
+        });
+
+        // Update visual air cair
+        if (waterFrac > 0.02) {
+          waterMesh.visible = true;
+          waterMesh.scale.y = Math.max(0.05, waterFrac);
+          waterMesh.position.y = -1.0 + (1.35 * waterFrac) * 0.5;
+          waterMesh.material.color.copy(tempToColor(tempC, 0, 100));
+        } else {
+          waterMesh.visible = false;
+        }
+
+        // Update visual piston & uap
+        const pistonY = 0.6 + steamFrac * 2.2;
+        piston.position.y = pistonY;
+
+        const activeVaporCount = Math.floor(steamFrac * vaporMols.length);
+        vaporMols.forEach((v, idx) => {
+          if (idx < activeVaporCount) {
+            v.mesh.visible = true;
+            v.mesh.position.x += v.vx * dt;
+            v.mesh.position.y += v.vy * dt;
+            v.mesh.position.z += v.vz * dt;
+            if (Math.abs(v.mesh.position.x) > 1.2) v.vx *= -1;
+            if (Math.abs(v.mesh.position.z) > 1.2) v.vz *= -1;
+            if (v.mesh.position.y > pistonY - 0.18) {
+              v.mesh.position.y = pistonY - 0.18;
+              v.vy = -Math.abs(v.vy);
+            }
+            if (v.mesh.position.y < -0.85) {
+              v.mesh.position.y = -0.85;
+              v.vy = Math.abs(v.vy);
+            }
+          } else {
+            v.mesh.visible = false;
+          }
+        });
+
+        coil.material.emissiveIntensity = s.autoHeat ? 0.85 + Math.sin(state.simTime * 8) * 0.2 : 0.25;
+        updateLabelText("pSample", `Tahap ${stageChar}: ${tempC.toFixed(1)}°C (${phaseName})`);
+        document.getElementById("stage-status-badge").textContent = `Tahap ${stageChar} — ${phaseName}`;
+
+        updateRightData([
+          { label: "Kalor Terserap (Q)", val: `${Q.toFixed(1)} J` },
+          { label: "Suhu H₂O (T)", val: `${tempC.toFixed(1)} °C` },
+          { label: "Fase Sistem", val: `Tahap ${stageChar}` },
+          { label: "Komposisi", val: `Es ${(iceFrac*100).toFixed(0)}% | Uap ${(steamFrac*100).toFixed(0)}%` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.2 PROSES GAS & DIAGRAM PV
+      // -----------------------------------------------------------------------
+      else if (subId === "20.2") {
+        const s = state.s20_2;
+        const { reservoir, cylMat, pistonGroup, gasParticles, cylR } = sceneObjects;
+
+        // Gerakkan progress proses bolak-balik secara mulus
+        s.progress += dt * 0.38 * s.dir;
+        if (s.progress >= 1) { s.progress = 1; s.dir = -1; }
+        if (s.progress <= 0) { s.progress = 0; s.dir = 1; }
+
+        const gamma = 5 / 3; // Gas ideal monoatomik
+        const P0 = s.P0, V0 = s.V0, T0 = s.T0;
+        const nR = (P0 * V0) / T0; // dalam kPa·L/K = J/K
+        let P = P0, V = V0, T = T0, Q = 0, W = 0, dE = 0;
+
+        if (s.process === "isobaric") {
+          V = V0 * (1 + s.progress * (s.targetRatio - 1));
+          P = P0;
+          T = T0 * (V / V0);
+          W = -P0 * (V - V0); // Joule (kPa * L = J)
+          dE = 1.5 * nR * (T - T0);
+          Q = dE - W;
+          reservoir.visible = true;
+          cylMat.color.setHex(0x93c5fd);
+        } else if (s.process === "isovolumetric") {
+          V = V0;
+          P = P0 * (1 + s.progress * (s.targetRatio - 1));
+          T = T0 * (P / P0);
+          W = 0;
+          dE = 1.5 * nR * (T - T0);
+          Q = dE;
+          reservoir.visible = true;
+          cylMat.color.setHex(0xfbbf24);
+        } else if (s.process === "isothermal") {
+          V = V0 * (1 + s.progress * (s.targetRatio - 1));
+          T = T0;
+          P = (P0 * V0) / V;
+          W = -nR * T0 * Math.log(V / V0);
+          dE = 0;
+          Q = -W;
+          reservoir.visible = true;
+          cylMat.color.setHex(0x34d399);
+        } else if (s.process === "adiabatic") {
+          V = V0 * (1 + s.progress * (s.targetRatio - 1));
+          P = P0 * Math.pow(V0 / V, gamma);
+          T = T0 * Math.pow(V0 / V, gamma - 1);
+          Q = 0;
+          dE = 1.5 * nR * (T - T0);
+          W = dE;
+          reservoir.visible = false; // Terisolasi termal
+          cylMat.color.setHex(0xf97316);
+        }
+
+        // Posisi Y piston berdasarkan volume V (V0=2L -> tinggi gas 1.6)
+        const gasH = 1.6 * (V / V0);
+        const pistonY = -1.1 + gasH;
+        pistonGroup.position.y = pistonY;
+
+        // Kecepatan dan warna partikel mengikuti suhu T
+        const speedMult = Math.sqrt(T / T0) * 1.3;
+        const pCol = tempToColor(T, 180, 600);
+        gasParticles.forEach(p => {
+          p.mesh.material.color.copy(pCol);
+          p.mesh.position.x += p.vx * speedMult * dt;
+          p.mesh.position.y += p.vy * speedMult * dt;
+          p.mesh.position.z += p.vz * speedMult * dt;
+
+          const r = Math.hypot(p.mesh.position.x, p.mesh.position.z);
+          if (r > cylR - 0.18) {
+            const nx = p.mesh.position.x / r;
+            const nz = p.mesh.position.z / r;
+            p.mesh.position.x = nx * (cylR - 0.19);
+            p.mesh.position.z = nz * (cylR - 0.19);
+            p.vx *= -1;
+            p.vz *= -1;
+          }
+          if (p.mesh.position.y > pistonY - 0.18) {
+            p.mesh.position.y = pistonY - 0.18;
+            p.vy = -Math.abs(p.vy);
+          }
+          if (p.mesh.position.y < -1.02) {
+            p.mesh.position.y = -1.02;
+            p.vy = Math.abs(p.vy);
+          }
+        });
+
+        const procLabels = {
+          isobaric: "Isobarik (P Tetap)",
+          isovolumetric: "Isovolumetrik (V Tetap)",
+          isothermal: "Isotermal (T Tetap)",
+          adiabatic: "Adiabatik (Q = 0)"
+        };
+        updateLabelText("pvPiston", `V = ${V.toFixed(2)} L | P = ${P.toFixed(0)} kPa`);
+        updateLabelText("pvRes", s.process === "adiabatic" ? "Dinding Isolator (Q=0)" : `Reservoir (T = ${T.toFixed(0)} K)`);
+        document.getElementById("stage-status-badge").textContent = procLabels[s.process];
+
+        updateRightData([
+          { label: "Tekanan & Volume", val: `${P.toFixed(1)} kPa | ${V.toFixed(2)} L` },
+          { label: "Suhu Gas (T)", val: `${T.toFixed(1)} K` },
+          { label: "Kalor (Q) & Kerja (W)", val: `Q:${Q.toFixed(0)}J | W:${W.toFixed(0)}J` },
+          { label: "Perubahan ΔE_int", val: `${dE >= 0 ? "+" : ""}${dE.toFixed(1)} J` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 20.3 KONDUKSI, KONVEKSI & RADIASI
+      // -----------------------------------------------------------------------
+      else if (subId === "20.3") {
+        const s = state.s20_3;
+        const { condGroup, slab1Segs, slab2Segs, convGroup, airParcels, radGroup, starSphere, photons } = sceneObjects;
+
+        condGroup.visible = s.mode === "conduction";
+        convGroup.visible = s.mode === "convection";
+        radGroup.visible = s.mode === "radiation";
+
+        const showCondLbl = state.showLabels && s.mode === "conduction";
+        document.getElementById("lbl-tHot").style.display = showCondLbl ? "block" : "none";
+        document.getElementById("lbl-tCold").style.display = showCondLbl ? "block" : "none";
+        document.getElementById("lbl-tMid").style.display = showCondLbl ? "block" : "none";
+
+        if (s.mode === "conduction") {
+          // L1 = L2 = 0.10 m, A = 0.04 m^2
+          const L1 = 0.10, L2 = 0.10, A = 0.04;
+          const tMid = (s.k1 * L2 * s.th + s.k2 * L1 * s.tc) / (s.k1 * L2 + s.k2 * L1);
+          const rateP = (A * (s.th - s.tc)) / (L1 / s.k1 + L2 / s.k2);
+
+          slab1Segs.forEach((m, i) => {
+            const frac = (i + 0.5) / slab1Segs.length;
+            const tSeg = s.th + (tMid - s.th) * frac;
+            m.material.color.copy(tempToColor(tSeg, 0, 500));
+          });
+          slab2Segs.forEach((m, i) => {
+            const frac = (i + 0.5) / slab2Segs.length;
+            const tSeg = tMid + (s.tc - tMid) * frac;
+            m.material.color.copy(tempToColor(tSeg, 0, 500));
+          });
+
+          updateLabelText("tHot", `Panas T_h = ${s.th}°C`, "warm-tag");
+          updateLabelText("tCold", `Dingin T_c = ${s.tc}°C`, "cool-tag");
+          updateLabelText("tMid", `Antarmuka T = ${tMid.toFixed(1)}°C`);
+          document.getElementById("stage-status-badge").textContent = "Konduksi Termal Tunak (Steady-State)";
+
+          updateRightData([
+            { label: "Suhu Antarmuka (T)", val: `${tMid.toFixed(1)} °C` },
+            { label: "Laju Kalor (P = Q/t)", val: `${rateP.toFixed(1)} Watt` },
+            { label: "Konduktivitas k₁ / k₂", val: `${s.k1} / ${s.k2} W/m·K` },
+            { label: "Gradien Pelat 1 vs 2", val: `${((s.th - tMid)/L1).toFixed(0)} vs ${((tMid - s.tc)/L2).toFixed(0)} °C/m` }
+          ]);
+        } else if (s.mode === "convection") {
+          airParcels.forEach(p => {
+            p.t = (p.t + dt * 0.22) % 1;
+            const u = p.t;
+            let x = 0, y = 0, tempNorm = 0.5;
+            if (u < 0.25) {
+              // Naik di atas radiator kiri
+              const f = u / 0.25;
+              x = -2.5;
+              y = 0.2 + f * 2.6;
+              tempNorm = 0.65 + f * 0.35;
+            } else if (u < 0.5) {
+              // Mengalir sepanjang langit-langit ke kanan
+              const f = (u - 0.25) / 0.25;
+              x = -2.5 + f * 5.1;
+              y = 2.8;
+              tempNorm = 1.0 - f * 0.45;
+            } else if (u < 0.75) {
+              // Mendingin & turun di dekat jendela kanan
+              const f = (u - 0.5) / 0.25;
+              x = 2.6;
+              y = 2.8 - f * 2.6;
+              tempNorm = 0.55 - f * 0.55;
+            } else {
+              // Mengalir di lantai kembali ke radiator
+              const f = (u - 0.75) / 0.25;
+              x = 2.6 - f * 5.1;
+              y = 0.2;
+              tempNorm = f * 0.65;
+            }
+            p.mesh.position.set(x, y, p.zOff);
+            p.mesh.material.color.copy(tempToColor(tempNorm * 100, 0, 100));
+          });
+
+          document.getElementById("stage-status-badge").textContent = "Arus Konveksi Alami di Dalam Ruangan";
+          updateRightData([
+            { label: "Suhu Radiator", val: "65,0 °C (Udara Naik)" },
+            { label: "Suhu Jendela", val: "8,0 °C (Udara Turun)" },
+            { label: "Gaya Apung", val: "ρ_hangat < ρ_dingin" },
+            { label: "Sirkulasi", val: "Loop Konveksi Tertutup" }
+          ]);
+        } else {
+          // Radiasi Stefan-Boltzmann
+          const sigma = 5.67e-8;
+          const radius = 0.15; // m
+          const area = 4 * Math.PI * radius * radius;
+          const T = s.radTemp;
+          const power = sigma * area * s.emissivity * Math.pow(T, 4);
+
+          const normT = Math.max(0, Math.min(1, (T - 500) / 2500));
+          const glowColor = new THREE.Color();
+          if (normT < 0.35) {
+            glowColor.lerpColors(new THREE.Color(0x7f1d1d), new THREE.Color(0xea580c), normT / 0.35);
+          } else if (normT < 0.75) {
+            glowColor.lerpColors(new THREE.Color(0xea580c), new THREE.Color(0xfacc15), (normT - 0.35) / 0.4);
+          } else {
+            glowColor.lerpColors(new THREE.Color(0xfacc15), new THREE.Color(0xffffff), (normT - 0.75) / 0.25);
+          }
+
+          starSphere.material.color.copy(glowColor);
+          starSphere.material.emissive.copy(glowColor);
+          starSphere.material.emissiveIntensity = 0.6 + normT * 1.6;
+
+          const activePhotons = Math.max(8, Math.floor((0.2 + normT * 0.8) * photons.length));
+          const speed = 1.4 + normT * 3.2;
+          photons.forEach((ph, idx) => {
+            if (idx < activePhotons) {
+              ph.mesh.visible = true;
+              ph.dist += speed * dt;
+              if (ph.dist > 4.2) ph.dist = 1.2;
+              ph.mesh.position.copy(ph.dir).multiplyScalar(ph.dist);
+              ph.mesh.position.y += 1.2;
+              ph.mesh.material.color.copy(glowColor);
+            } else {
+              ph.mesh.visible = false;
+            }
+          });
+
+          document.getElementById("stage-status-badge").textContent = `Radiasi Termal (T = ${T} K, e = ${s.emissivity.toFixed(2)})`;
+          updateRightData([
+            { label: "Suhu Mutlak (T)", val: `${T} K` },
+            { label: "Emisivitas (e)", val: `${s.emissivity.toFixed(2)}` },
+            { label: "Daya Radiasi (P)", val: `${power.toFixed(1)} Watt` },
+            { label: "Faktor T⁴", val: `${(Math.pow(T / 1000, 4)).toFixed(2)} ×10¹² K⁴` }
+          ]);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.1 TUMBUKAN MOLEKUL & TEKANAN
+      // -----------------------------------------------------------------------
+      else if (subId === "21.1") {
+        const s = state.s21_1;
+        const { boxGroup, frontWallMat, mols, baseSize } = sceneObjects;
+        const gas = GAS_DATA[s.gas];
+        const R = 8.314;
+        const vRms = Math.sqrt((3 * R * s.temp) / gas.M);
+
+        boxGroup.scale.set(s.boxScale, s.boxScale, s.boxScale);
+        const half = baseSize / 2 - 0.14;
+        const visualSpeed = (vRms / 500) * 3.2;
+
+        mols.forEach(m => {
+          m.mesh.material.color.setHex(gas.color);
+          const step = visualSpeed * m.speedFactor * dt;
+          m.mesh.position.addScaledVector(m.dir, step);
+
+          if (m.mesh.position.x > half)  { m.mesh.position.x = half;  m.dir.x *= -1; }
+          if (m.mesh.position.x < -half) { m.mesh.position.x = -half; m.dir.x *= -1; }
+          if (m.mesh.position.y > half)  { m.mesh.position.y = half;  m.dir.y *= -1; }
+          if (m.mesh.position.y < -half) { m.mesh.position.y = -half; m.dir.y *= -1; }
+          if (m.mesh.position.z > half)  {
+            m.mesh.position.z = half;
+            m.dir.z *= -1;
+            s.wallFlash = 0.45; // Kilatan impuls tumbukan pada dinding depan
+          }
+          if (m.mesh.position.z < -half) { m.mesh.position.z = -half; m.dir.z *= -1; }
+        });
+
+        s.wallFlash = Math.max(0.08, s.wallFlash - dt * 2.2);
+        frontWallMat.opacity = s.wallFlash;
+
+        // Hitung tekanan makroskopik untuk 1,00 mol gas dalam volume V = 22.4 L * boxScale^3
+        const volLiters = 22.4 * Math.pow(s.boxScale, 3);
+        const volM3 = volLiters * 1e-3;
+        const pressureKPa = (1.0 * R * s.temp) / volM3 / 1000;
+        const kAvg = 1.5 * 1.38e-23 * s.temp;
+
+        updateLabelText("boxWall", `Tekanan Dinding P = ${pressureKPa.toFixed(1)} kPa`);
+        document.getElementById("stage-status-badge").textContent = `${gas.name} | v_rms = ${vRms.toFixed(0)} m/s`;
+
+        updateRightData([
+          { label: "Kelajuan v_rms", val: `${vRms.toFixed(1)} m/s` },
+          { label: "Tekanan Gas (P)", val: `${pressureKPa.toFixed(1)} kPa` },
+          { label: "Volume Kubus (V)", val: `${volLiters.toFixed(1)} Liter` },
+          { label: "K_rata (3/2 k_B T)", val: `${(kAvg * 1e21).toFixed(2)} ×10⁻²¹ J` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.2 EKIPARTISI ENERGI MOLEKUL
+      // -----------------------------------------------------------------------
+      else if (subId === "21.2") {
+        const s = state.s21_2;
+        const { monoGroup, diaGroup, atom1, atom2, springRod } = sceneObjects;
+        const T = s.temp;
+
+        monoGroup.visible = s.molType === "monoatomic";
+        diaGroup.visible = s.molType === "diatomic";
+
+        let fEff = 3.0;
+        let activeModesStr = "Translasi (3)";
+
+        if (s.molType === "monoatomic") {
+          fEff = 3.0;
+          activeModesStr = "Translasi 3D (f = 3)";
+          const amp = 0.25 + Math.min(1.0, T / 3000) * 0.55;
+          monoGroup.position.set(
+            Math.sin(state.simTime * 3.1) * amp,
+            0.2 + Math.cos(state.simTime * 2.5) * amp * 0.7,
+            Math.sin(state.simTime * 2.1) * amp * 0.5
+          );
+        } else {
+          // Aktivasi bertahap mekanika kuantum untuk molekul diatomik (H2/N2)
+          const rotAct = 1 / (1 + Math.exp(-(Math.log10(T) - 1.85) / 0.14)); // aktif ~70 K
+          const vibAct = 1 / (1 + Math.exp(-(Math.log10(T) - 3.35) / 0.18)); // aktif ~2200 K
+          fEff = 3.0 + 2.0 * rotAct + 2.0 * vibAct;
+
+          if (vibAct > 0.35) activeModesStr = "Translasi + Rotasi + Vibrasi (f → 7)";
+          else if (rotAct > 0.35) activeModesStr = "Translasi + Rotasi (f ≈ 5)";
+          else activeModesStr = "Hanya Translasi (f ≈ 3)";
+
+          // Gerak translasi
+          const tAmp = 0.22;
+          diaGroup.position.set(
+            Math.sin(state.simTime * 2.4) * tAmp,
+            0.2 + Math.cos(state.simTime * 2.0) * tAmp * 0.6,
+            0
+          );
+
+          // Gerak rotasi
+          const rotSpeed = rotAct * (1.5 + Math.log10(T) * 1.1);
+          diaGroup.rotation.y += rotSpeed * dt;
+          diaGroup.rotation.z = Math.sin(state.simTime * 1.7) * 0.35 * rotAct;
+
+          // Gerak vibrasi pegas
+          const vibOffset = vibAct * 0.34 * Math.sin(state.simTime * 18);
+          atom1.position.x = -1.25 - vibOffset;
+          atom2.position.x = 1.25 + vibOffset;
+          springRod.scale.y = (2.5 + 2 * vibOffset) / 2.5;
+        }
+
+        const cvOverR = fEff / 2;
+        const cpOverR = cvOverR + 1;
+        const gamma = cpOverR / cvOverR;
+
+        updateLabelText("molMode", activeModesStr);
+        document.getElementById("stage-status-badge").textContent = `T = ${T} K | C_V = ${cvOverR.toFixed(2)} R`;
+
+        updateRightData([
+          { label: "Derajat Kebebasan (f)", val: `${fEff.toFixed(2)}` },
+          { label: "Kalor Jenis C_V", val: `${cvOverR.toFixed(2)} R (${(cvOverR * 8.314).toFixed(1)} J/mol·K)` },
+          { label: "Kalor Jenis C_P", val: `${cpOverR.toFixed(2)} R` },
+          { label: "Indeks Adiabatik (γ)", val: `${gamma.toFixed(3)}` }
+        ]);
+      }
+
+      // -----------------------------------------------------------------------
+      // 21.3 DISTRIBUSI KELAJUAN MAXWELL
+      // -----------------------------------------------------------------------
+      else if (subId === "21.3") {
+        const s = state.s21_3;
+        const { mols, boxSize } = sceneObjects;
+        const gas = GAS_DATA[s.gas];
+        const R = 8.314;
+
+        const vMp = Math.sqrt((2 * R * s.temp) / gas.M);
+        const vAvg = Math.sqrt((8 * R * s.temp) / (Math.PI * gas.M));
+        const vRms = Math.sqrt((3 * R * s.temp) / gas.M);
+
+        const half = boxSize / 2 - 0.1;
+        const baseScale = Math.sqrt(s.temp / 300) * Math.sqrt(0.028 / gas.M) * 1.15;
+
+        mols.forEach(m => {
+          const speed = m.vNorm * baseScale;
+          m.mesh.position.x += m.vx * baseScale * dt;
+          m.mesh.position.y += m.vy * baseScale * dt;
+          m.mesh.position.z += m.vz * baseScale * dt;
+
+          if (m.mesh.position.x > half)  { m.mesh.position.x = half;  m.vx *= -1; }
+          if (m.mesh.position.x < -half) { m.mesh.position.x = -half; m.vx *= -1; }
+          if (m.mesh.position.y > 0.4 + half)  { m.mesh.position.y = 0.4 + half;  m.vy *= -1; }
+          if (m.mesh.position.y < 0.4 - half)  { m.mesh.position.y = 0.4 - half;  m.vy *= -1; }
+          if (m.mesh.position.z > half)  { m.mesh.position.z = half;  m.vz *= -1; }
+          if (m.mesh.position.z < -half) { m.mesh.position.z = -half; m.vz *= -1; }
+
+          // Warna berdasarkan kelajuan relatif terhadap v_avg
+          const ratio = m.vNorm / 1.596;
+          if (ratio < 0.72) {
+            m.mesh.material.color.setHex(0x38bdf8); // Biru = lambat
+          } else if (ratio < 1.25) {
+            m.mesh.material.color.setHex(0x10b981); // Hijau = sedang
+          } else {
+            m.mesh.material.color.setHex(0xf43f5e); // Merah/kuning = cepat
+          }
+        });
+
+        document.getElementById("stage-status-badge").textContent = `${gas.name} pada T = ${s.temp} K`;
+        updateRightData([
+          { label: "Paling Mungkin (v_mp)", val: `${vMp.toFixed(0)} m/s` },
+          { label: "Rata-rata (v_avg)", val: `${vAvg.toFixed(0)} m/s` },
+          { label: "Akar Kuadrat (v_rms)", val: `${vRms.toFixed(0)} m/s` },
+          { label: "Massa Molar (M)", val: `${(gas.M * 1000).toFixed(2)} g/mol` }
+        ]);
+      }
+    }
+
+    // =========================================================================
+    // PROYEKSI LABEL 3D -> LAYAR 2D DENGAN GARIS PENUNJUK & ANTI-TUMPUK
+    // =========================================================================
+    function updateProjectedLabels() {
+      const svg = document.getElementById("label-lines-svg");
+      svg.innerHTML = "";
+      if (!state.showLabels) return;
+
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      const placedRects = [];
+
+      activeLabels3D.forEach(item => {
+        if (!item.obj || item.el.style.display === "none") return;
+
+        const worldPos = new THREE.Vector3();
+        item.obj.getWorldPosition(worldPos);
+        const anchorPos = worldPos.clone();
+        const labelWorldPos = worldPos.clone().add(item.offset);
+
+        // Cek apakah di belakang kamera
+        const camToPoint = labelWorldPos.clone().sub(camera.position);
+        const camDir = new THREE.Vector3();
+        camera.getWorldDirection(camDir);
+        if (camToPoint.dot(camDir) <= 0) {
+          item.el.style.opacity = "0";
+          return;
+        }
+
+        const projLabel = labelWorldPos.project(camera);
+        const projAnchor = anchorPos.project(camera);
+
+        let lx = (projLabel.x * 0.5 + 0.5) * w;
+        let ly = (-projLabel.y * 0.5 + 0.5) * h;
+        const ax = (projAnchor.x * 0.5 + 0.5) * w;
+        const ay = (-projAnchor.y * 0.5 + 0.5) * h;
+
+        // Hindari tumpang tindih sederhana
+        for (const r of placedRects) {
+          if (Math.abs(lx - r.x) < 115 && Math.abs(ly - r.y) < 26) {
+            ly = r.y - 28;
+          }
+        }
+        placedRects.push({ x: lx, y: ly });
+
+        // Batasi dalam area kanvas
+        lx = Math.max(65, Math.min(w - 65, lx));
+        ly = Math.max(42, Math.min(h - 24, ly));
+
+        item.el.style.opacity = "1";
+        item.el.style.left = `${lx}px`;
+        item.el.style.top = `${ly}px`;
+
+        // Gambar garis penunjuk tipis & titik jangkar
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", ax);
+        line.setAttribute("y1", ay);
+        line.setAttribute("x2", lx);
+        line.setAttribute("y2", ly);
+        line.setAttribute("stroke", "rgba(56, 189, 248, 0.55)");
+        line.setAttribute("stroke-width", "1.2");
+        line.setAttribute("stroke-dasharray", "3,2");
+        svg.appendChild(line);
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", ax);
+        dot.setAttribute("cy", ay);
+        dot.setAttribute("r", "3");
+        dot.setAttribute("fill", "#38bdf8");
+        svg.appendChild(dot);
+      });
+    }
+
+    // =========================================================================
+    // GRAFIK 2D PENDUKUNG (HTML5 CANVAS MINI-CHART DI PANEL KANAN)
+    // =========================================================================
+    const miniChart = document.getElementById("mini-chart");
+    const cctx = miniChart.getContext("2d");
+
+    function renderMiniChart() {
+      const rect = miniChart.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (miniChart.width !== Math.floor(rect.width * dpr) || miniChart.height !== Math.floor(rect.height * dpr)) {
+        miniChart.width = Math.floor(rect.width * dpr);
+        miniChart.height = Math.floor(rect.height * dpr);
+      }
+      const W = miniChart.width;
+      const H = miniChart.height;
+      cctx.clearRect(0, 0, W, H);
+
+      const padL = 34 * dpr, padR = 12 * dpr, padT = 14 * dpr, padB = 24 * dpr;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+
+      // Sumbu koordinat standar
+      cctx.strokeStyle = "#334155";
+      cctx.lineWidth = 1 * dpr;
+      cctx.beginPath();
+      cctx.moveTo(padL, padT);
+      cctx.lineTo(padL, padT + ph);
+      cctx.lineTo(padL + pw, padT + ph);
+      cctx.stroke();
+
+      cctx.fillStyle = "#94a3b8";
+      cctx.font = `${9.5 * dpr}px Nunito, sans-serif`;
+
+      const subId = state.subId;
+
+      // 19.1 Grafik Suhu terhadap Waktu (Kurva Menuju Kesetimbangan)
+      if (subId === "19.1") {
+        const { tA, tB } = state.s19_1;
+        const tEq = (tA + tB) / 2;
+        cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
+        cctx.fillText("Waktu (t)", padL + pw - 38 * dpr, H - 6 * dpr);
+
+        // Garis kesetimbangan putus-putus
+        const yEq = padT + ph * (1 - tEq / 100);
+        cctx.strokeStyle = "rgba(16, 185, 129, 0.5)";
+        cctx.setLineDash([4 * dpr, 3 * dpr]);
+        cctx.beginPath();
+        cctx.moveTo(padL, yEq);
+        cctx.lineTo(padL + pw, yEq);
+        cctx.stroke();
+        cctx.setLineDash([]);
+
+        // Kurva A & Kurva B eksponensial
+        const drawExp = (tStart, color) => {
+          cctx.strokeStyle = color;
+          cctx.lineWidth = 2 * dpr;
+          cctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const f = i / 40;
+            const temp = tEq + (tStart - tEq) * Math.exp(-4.2 * f);
+            const x = padL + f * pw;
+            const y = padT + ph * (1 - temp / 100);
+            if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+          }
+          cctx.stroke();
+        };
+        drawExp(tA, "#f43f5e");
+        drawExp(tB, "#38bdf8");
+      }
+
+      // 19.2 Grafik ΔL/L0 vs T (Kuningan vs Baja)
+      else if (subId === "19.2") {
+        cctx.fillText("ΔL/L₀", 4 * dpr, padT + 8 * dpr);
+        cctx.fillText("T (°C)", padL + pw - 28 * dpr, H - 6 * dpr);
+
+        const drawLine = (alpha, color) => {
+          cctx.strokeStyle = color;
+          cctx.lineWidth = 2 * dpr;
+          cctx.beginPath();
+          [-50, 500].forEach((t, i) => {
+            const strain = alpha * (t - 25); // -0.0014 s/d +0.009
+            const x = padL + ((t + 50) / 550) * pw;
+            const y = padT + ph * (1 - (strain + 0.002) / 0.012);
+            if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+          });
+          cctx.stroke();
+        };
+        drawLine(19e-6, "#eab308");
+        drawLine(11e-6, "#94a3b8");
+
+        const curX = padL + ((state.s19_2.temp + 50) / 550) * pw;
+        cctx.strokeStyle = "#38bdf8";
+        cctx.beginPath();
+        cctx.moveTo(curX, padT);
+        cctx.lineTo(curX, padT + ph);
+        cctx.stroke();
+      }
+
+      // 19.3 Grafik Massa Jenis Air ρ vs T (0°C - 10°C)
+      else if (subId === "19.3") {
+        cctx.fillText("ρ (g/cm³)", 2 * dpr, padT + 8 * dpr);
+        cctx.fillText("0°C          4°C               10°C", padL, H - 6 * dpr);
+
+        cctx.strokeStyle = "#38bdf8";
+        cctx.lineWidth = 2.2 * dpr;
+        cctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const t = (i / 50) * 10;
+          const rho = 1.0000 - 6.8e-6 * Math.pow(t - 4.0, 2);
+          const x = padL + (t / 10) * pw;
+          const y = padT + ph * (1 - (rho - 0.9997) / 0.00034);
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        }
+        cctx.stroke();
+
+        // Titik aktif suhu permukaan
+        const tCur = Math.max(0, state.s19_3.airTemp);
+        const rhoCur = 1.0000 - 6.8e-6 * Math.pow(tCur - 4.0, 2);
+        const px = padL + (tCur / 10) * pw;
+        const py = padT + ph * (1 - (rhoCur - 0.9997) / 0.00034);
+        cctx.fillStyle = "#f59e0b";
+        cctx.beginPath();
+        cctx.arc(px, py, 4.5 * dpr, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      // 20.1 Kurva Pemanasan Kalor Laten (A-B-C-D-E)
+      else if (subId === "20.1") {
+        cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
+        cctx.fillText("Kalor Q (J)", padL + pw - 46 * dpr, H - 6 * dpr);
+
+        const pts = [
+          [0, -30], [62.7, 0], [395.7, 0], [814.3, 100], [3074.3, 100], [3114.5, 120]
+        ];
+        cctx.strokeStyle = "#f97316";
+        cctx.lineWidth = 2.2 * dpr;
+        cctx.beginPath();
+        pts.forEach(([q, t], idx) => {
+          const x = padL + (q / 3114.5) * pw;
+          const y = padT + ph * (1 - (t + 30) / 155);
+          if (idx === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        });
+        cctx.stroke();
+
+        // Label huruf A, B, C, D, E
+        const labels = [["A", 30, -18], ["B", 220, 8], ["C", 600, 52], ["D", 1900, 108], ["E", 3080, 118]];
+        cctx.fillStyle = "#cbd5e1";
+        labels.forEach(([ch, q, t]) => {
+          const x = padL + (q / 3114.5) * pw;
+          const y = padT + ph * (1 - (t + 30) / 155);
+          cctx.fillText(ch, x - 3 * dpr, y);
+        });
+
+        // Titik posisi Q saat ini
+        const Q = state.s20_1.heatAdded;
+        let tNow = 0;
+        if (Q <= 62.7) tNow = -30 + (Q / 62.7) * 30;
+        else if (Q <= 395.7) tNow = 0;
+        else if (Q <= 814.3) tNow = ((Q - 395.7) / (814.3 - 395.7)) * 100;
+        else if (Q <= 3074.3) tNow = 100;
+        else tNow = 100 + ((Q - 3074.3) / (3114.5 - 3074.3)) * 20;
+
+        const cx = padL + (Q / 3114.5) * pw;
+        const cy = padT + ph * (1 - (tNow + 30) / 155);
+        cctx.fillStyle = "#38bdf8";
+        cctx.beginPath();
+        cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      // 20.2 Diagram PV
+      else if (subId === "20.2") {
+        const s = state.s20_2;
+        cctx.fillText("P (kPa)", 3 * dpr, padT + 8 * dpr);
+        cctx.fillText("Volume V (L)", padL + pw - 52 * dpr, H - 6 * dpr);
+
+        const maxV = 4.6, maxP = 240;
+        const toXY = (v, p) => [
+          padL + ((v - 1.5) / (maxV - 1.5)) * pw,
+          padT + ph * (1 - p / maxP)
+        ];
+
+        cctx.strokeStyle = "#38bdf8";
+        cctx.lineWidth = 2.4 * dpr;
+        cctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const f = i / 30;
+          let v = s.V0, p = s.P0;
+          if (s.process === "isobaric") {
+            v = s.V0 * (1 + f * (s.targetRatio - 1));
+            p = s.P0;
+          } else if (s.process === "isovolumetric") {
+            v = s.V0;
+            p = s.P0 * (1 + f * (s.targetRatio - 1));
+          } else if (s.process === "isothermal") {
+            v = s.V0 * (1 + f * (s.targetRatio - 1));
+            p = (s.P0 * s.V0) / v;
+          } else {
+            v = s.V0 * (1 + f * (s.targetRatio - 1));
+            p = s.P0 * Math.pow(s.V0 / v, 5 / 3);
+          }
+          const [x, y] = toXY(v, p);
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        }
+        cctx.stroke();
+
+        // Titik keadaan saat ini
+        let curV = s.V0, curP = s.P0;
+        if (s.process === "isobaric") curV = s.V0 * (1 + s.progress * (s.targetRatio - 1));
+        else if (s.process === "isovolumetric") curP = s.P0 * (1 + s.progress * (s.targetRatio - 1));
+        else if (s.process === "isothermal") {
+          curV = s.V0 * (1 + s.progress * (s.targetRatio - 1));
+          curP = (s.P0 * s.V0) / curV;
+        } else {
+          curV = s.V0 * (1 + s.progress * (s.targetRatio - 1));
+          curP = s.P0 * Math.pow(s.V0 / curV, 5 / 3);
+        }
+        const [cx, cy] = toXY(curV, curP);
+        cctx.fillStyle = "#f59e0b";
+        cctx.beginPath();
+        cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      // 20.3 Profil Suhu Konduksi atau Kurva Radiasi T^4
+      else if (subId === "20.3") {
+        const s = state.s20_3;
+        if (s.mode === "conduction") {
+          cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
+          cctx.fillText("Posisi x (Pelat 1 | Pelat 2)", padL + 12 * dpr, H - 6 * dpr);
+          const tMid = (s.k1 * s.th + s.k2 * s.tc) / (s.k1 + s.k2);
+          const pts = [[0, s.th], [0.5, tMid], [1, s.tc]];
+          cctx.strokeStyle = "#f97316";
+          cctx.lineWidth = 2.2 * dpr;
+          cctx.beginPath();
+          pts.forEach(([fx, t], i) => {
+            const x = padL + fx * pw;
+            const y = padT + ph * (1 - t / 500);
+            if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+          });
+          cctx.stroke();
+        } else if (s.mode === "radiation") {
+          cctx.fillText("P (W)", 4 * dpr, padT + 8 * dpr);
+          cctx.fillText("Suhu T (500K – 3000K)", padL + 22 * dpr, H - 6 * dpr);
+          cctx.strokeStyle = "#facc15";
+          cctx.lineWidth = 2.2 * dpr;
+          cctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const f = i / 40;
+            const T = 500 + f * 2500;
+            const pNorm = Math.pow(T / 3000, 4);
+            const x = padL + f * pw;
+            const y = padT + ph * (1 - pNorm);
+            if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+          }
+          cctx.stroke();
+
+          const fNow = (s.radTemp - 500) / 2500;
+          const cx = padL + fNow * pw;
+          const cy = padT + ph * (1 - Math.pow(s.radTemp / 3000, 4));
+          cctx.fillStyle = "#ef4444";
+          cctx.beginPath();
+          cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
+          cctx.fill();
+        } else {
+          cctx.fillText("Arus Konveksi Tertutup", padL + 25 * dpr, padT + ph / 2);
+        }
+      }
+
+      // 21.1 Bar Chart v_rms Berbagai Gas pada Suhu T
+      else if (subId === "21.1") {
+        const T = state.s21_1.temp;
+        const keys = ["H2", "He", "N2", "O2", "CO2"];
+        const maxV = Math.sqrt((3 * 8.314 * 1000) / 0.00202);
+        const barW = (pw / keys.length) * 0.62;
+
+        keys.forEach((k, i) => {
+          const g = GAS_DATA[k];
+          const v = Math.sqrt((3 * 8.314 * T) / g.M);
+          const bh = Math.min(ph - 8 * dpr, (v / maxV) * ph * 1.15);
+          const bx = padL + (i + 0.5) * (pw / keys.length) - barW / 2;
+          const by = padT + ph - bh;
+
+          cctx.fillStyle = k === state.s21_1.gas ? "#38bdf8" : "#334155";
+          cctx.fillRect(bx, by, barW, bh);
+          cctx.fillStyle = "#cbd5e1";
+          cctx.fillText(k, bx + barW * 0.2, H - 6 * dpr);
+        });
+      }
+
+      // 21.2 Kurva Logaritmik Cv/R vs Suhu T (Gambar 21.6 Serway)
+      else if (subId === "21.2") {
+        cctx.fillText("Cv/R", 4 * dpr, padT + 8 * dpr);
+        cctx.fillText("20K        300K         10000K", padL, H - 6 * dpr);
+
+        // Garis tangga kuantum diatomik
+        cctx.strokeStyle = "#f43f5e";
+        cctx.lineWidth = 2.2 * dpr;
+        cctx.beginPath();
+        const logMin = Math.log10(20), logMax = Math.log10(10000);
+        for (let i = 0; i <= 50; i++) {
+          const lg = logMin + (i / 50) * (logMax - logMin);
+          const rotAct = 1 / (1 + Math.exp(-(lg - 1.85) / 0.14));
+          const vibAct = 1 / (1 + Math.exp(-(lg - 3.35) / 0.18));
+          const cvR = 1.5 + rotAct + vibAct;
+          const x = padL + ((lg - logMin) / (logMax - logMin)) * pw;
+          const y = padT + ph * (1 - (cvR - 1.0) / 2.8);
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        }
+        cctx.stroke();
+
+        // Titik suhu aktif
+        const lgCur = Math.log10(state.s21_2.temp);
+        const rotA = 1 / (1 + Math.exp(-(lgCur - 1.85) / 0.14));
+        const vibA = 1 / (1 + Math.exp(-(lgCur - 3.35) / 0.18));
+        const cvCur = state.s21_2.molType === "monoatomic" ? 1.5 : (1.5 + rotA + vibA);
+        const cx = padL + ((lgCur - logMin) / (logMax - logMin)) * pw;
+        const cy = padT + ph * (1 - (cvCur - 1.0) / 2.8);
+        cctx.fillStyle = "#38bdf8";
+        cctx.beginPath();
+        cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      // 21.3 Kurva Distribusi Kelajuan Maxwell-Boltzmann N_v
+      else if (subId === "21.3") {
+        const s = state.s21_3;
+        const gas = GAS_DATA[s.gas];
+        const R = 8.314;
+        const vMp = Math.sqrt((2 * R * s.temp) / gas.M);
+        const vAvg = Math.sqrt((8 * R * s.temp) / (Math.PI * gas.M));
+        const vRms = Math.sqrt((3 * R * s.temp) / gas.M);
+
+        const maxV = 2600;
+        const a = gas.M / (2 * R * s.temp);
+        const peakVal = 4 * Math.PI * Math.pow(a / Math.PI, 1.5) * (vMp * vMp) * Math.exp(-1);
+
+        cctx.strokeStyle = "#38bdf8";
+        cctx.lineWidth = 2.2 * dpr;
+        cctx.beginPath();
+        for (let i = 0; i <= 70; i++) {
+          const v = (i / 70) * maxV;
+          const nv = 4 * Math.PI * Math.pow(a / Math.PI, 1.5) * (v * v) * Math.exp(-a * v * v);
+          const x = padL + (v / maxV) * pw;
+          const y = padT + ph * (1 - Math.min(1, nv / (peakVal * 1.12)));
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        }
+        cctx.stroke();
+
+        // Penanda vertikal v_mp, v_avg, v_rms
+        const drawMarker = (vVal, color, lbl) => {
+          if (vVal > maxV) return;
+          const x = padL + (vVal / maxV) * pw;
+          cctx.strokeStyle = color;
+          cctx.lineWidth = 1.4 * dpr;
+          cctx.setLineDash([3 * dpr, 2 * dpr]);
+          cctx.beginPath();
+          cctx.moveTo(x, padT + 10 * dpr);
+          cctx.lineTo(x, padT + ph);
+          cctx.stroke();
+          cctx.setLineDash([]);
+          cctx.fillStyle = color;
+          cctx.fillText(lbl, x - 10 * dpr, padT + 8 * dpr);
+        };
+        drawMarker(vMp, "#34d399", "mp");
+        drawMarker(vAvg, "#fbbf24", "avg");
+        drawMarker(vRms, "#f43f5e", "rms");
+        cctx.fillStyle = "#94a3b8";
+        cctx.fillText("Kelajuan v (m/s)", padL + pw - 62 * dpr, H - 6 * dpr);
+      }
+    }
+
+    // =========================================================================
+    // RENDER UI PANEL KIRI & PANEL KANAN SECARA DINAMIS
+    // =========================================================================
+    function updateRightData(items) {
+      const grid = document.getElementById("realtime-data-grid");
+      grid.innerHTML = items.map(it => `
+        <div class="data-cell">
+          <div class="data-cell-label">${it.label}</div>
+          <div class="data-cell-value">${it.val}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderLeftControls(subId) {
+      const box = document.getElementById("dynamic-controls");
+      box.innerHTML = "";
+
+      const addSlider = (id, label, min, max, step, val, unit, onChange) => {
+        const div = document.createElement("div");
+        div.className = "control-item";
+        div.innerHTML = `
+          <div class="control-label-row">
+            <span>${label}</span>
+            <span class="control-val" id="val-${id}">${val} ${unit}</span>
+          </div>
+          <input type="range" id="inp-${id}" min="${min}" max="${max}" step="${step}" value="${val}" />
+        `;
+        box.appendChild(div);
+        div.querySelector("input").addEventListener("input", e => {
+          const v = parseFloat(e.target.value);
+          document.getElementById(`val-${id}`).textContent = `${v} ${unit}`;
+          onChange(v);
+        });
+      };
+
+      const addSelect = (id, label, options, currentVal, onChange) => {
+        const div = document.createElement("div");
+        div.className = "control-item";
+        div.innerHTML = `
+          <div class="control-label-row"><span>${label}</span></div>
+          <select class="ctrl-select" id="sel-${id}">
+            ${options.map(o => `<option value="${o.val}" ${o.val === currentVal ? "selected" : ""}>${o.text}</option>`).join("")}
+          </select>
+        `;
+        box.appendChild(div);
+        div.querySelector("select").addEventListener("change", e => onChange(e.target.value));
+      };
+
+      const addButtons = (buttons) => {
+        const grid = document.createElement("div");
+        grid.className = "btn-grid-2";
+        buttons.forEach(b => {
+          const btn = document.createElement("button");
+          btn.className = `action-btn ${b.cls || ""}`;
+          btn.textContent = b.text;
+          btn.addEventListener("click", b.onClick);
+          grid.appendChild(btn);
+        });
+        box.appendChild(grid);
+      };
+
+      if (subId === "19.1") {
+        addSlider("tA", "Suhu Awal Balok A", 0, 100, 1, state.s19_1.tA, "°C", v => {
+          state.s19_1.tA = v;
+        });
+        addSlider("tB", "Suhu Awal Balok B", 0, 100, 1, state.s19_1.tB, "°C", v => {
+          state.s19_1.tB = v;
+        });
+        addButtons([
+          { text: "🌡 Probe ke Balok A", cls: "warm", onClick: () => { state.s19_1.probeMode = "A"; } },
+          { text: "🌡 Probe ke Balok B", cls: "cool", onClick: () => { state.s19_1.probeMode = "B"; } },
+          { text: "🔗 Sentuhkan A & B", cls: "primary", onClick: () => { state.s19_1.probeMode = "AB"; } },
+          { text: "⏏ Pisahkan Semua", onClick: () => { state.s19_1.probeMode = "none"; } }
+        ]);
+      } else if (subId === "19.2") {
+        addSelect("mode19_2", "Mode Visualisasi 3D", [
+          { val: "plate", text: "(a) Pelat Berlubang & Kisi Atom" },
+          { val: "bimetal", text: "(b) Strip Bimetal Termostat" }
+        ], state.s19_2.mode, v => {
+          state.s19_2.mode = v;
+          renderLeftControls("19.2");
+        });
+        if (state.s19_2.mode === "plate") {
+          addSelect("mat19_2", "Bahan Logam Pelat", [
+            { val: "kuningan", text: "Kuningan (α = 19×10⁻⁶/°C)" },
+            { val: "aluminium", text: "Aluminium (α = 24×10⁻⁶/°C)" },
+            { val: "baja", text: "Baja (α = 11×10⁻⁶/°C)" }
+          ], state.s19_2.material, v => { state.s19_2.material = v; });
+        }
+        addSlider("temp19_2", "Suhu Logam (T)", -50, 500, 5, state.s19_2.temp, "°C", v => {
+          state.s19_2.temp = v;
+        });
+      } else if (subId === "19.3") {
+        addSlider("airT", "Suhu Udara Permukaan", -4, 10, 0.2, state.s19_3.airTemp, "°C", v => {
+          state.s19_3.airTemp = v;
+        });
+        addButtons([
+          { text: "❄ Dinginkan ke 0°C", cls: "cool", onClick: () => {
+            state.s19_3.airTemp = -1.0;
+            renderLeftControls("19.3");
+          }},
+          { text: "💧 Atur ke 4,0°C (ρ_maks)", cls: "primary", onClick: () => {
+            state.s19_3.airTemp = 4.0;
+            renderLeftControls("19.3");
+          }}
+        ]);
+      } else if (subId === "20.1") {
+        addSlider("q20_1", "Kalor Masuk Manual (Q)", 0, 3114, 10, Math.round(state.s20_1.heatAdded), "J", v => {
+          state.s20_1.autoHeat = false;
+          state.s20_1.heatAdded = v;
+        });
+        addSlider("rate20_1", "Daya Pemanas (P)", 50, 500, 10, state.s20_1.heatingRate, "J/s", v => {
+          state.s20_1.heatingRate = v;
+        });
+        addButtons([
+          { text: "🔥 Panaskan Otomatis", cls: "warm", onClick: () => { state.s20_1.autoHeat = true; } },
+          { text: "⏸ Hentikan Pemanas", onClick: () => { state.s20_1.autoHeat = false; } }
+        ]);
+      } else if (subId === "20.2") {
+        addSelect("proc20_2", "Jenis Proses Termodinamika", [
+          { val: "isobaric", text: "1. Isobarik (Tekanan P Tetap)" },
+          { val: "isovolumetric", text: "2. Isovolumetrik (Volume V Tetap)" },
+          { val: "isothermal", text: "3. Isotermal (Suhu T Tetap)" },
+          { val: "adiabatic", text: "4. Adiabatik (Kalor Q = 0)" }
+        ], state.s20_2.process, v => {
+          state.s20_2.process = v;
+          state.s20_2.progress = 0;
+          state.s20_2.dir = 1;
+        });
+        addSlider("ratio20_2", "Rasio Ekspansi / Tekanan", 1.2, 2.2, 0.1, state.s20_2.targetRatio, "×", v => {
+          state.s20_2.targetRatio = v;
+        });
+      } else if (subId === "20.3") {
+        addSelect("mode20_3", "Mekanisme Transfer Kalor", [
+          { val: "conduction", text: "1. Konduksi (Dua Pelat Seri)" },
+          { val: "convection", text: "2. Konveksi (Arus Ruangan 3D)" },
+          { val: "radiation", text: "3. Radiasi (Hukum Stefan T⁴)" }
+        ], state.s20_3.mode, v => {
+          state.s20_3.mode = v;
+          renderLeftControls("20.3");
+        });
+
+        if (state.s20_3.mode === "conduction") {
+          addSlider("th20", "Suhu Reservoir Panas (T_h)", 100, 500, 10, state.s20_3.th, "°C", v => { state.s20_3.th = v; });
+          addSlider("tc20", "Suhu Reservoir Dingin (T_c)", 0, 90, 5, state.s20_3.tc, "°C", v => { state.s20_3.tc = v; });
+          addSelect("k1sel", "Bahan Pelat 1 (Kiri)", [
+            { val: "401", text: "Tembaga (k = 401 W/m·K)" },
+            { val: "237", text: "Aluminium (k = 237 W/m·K)" },
+            { val: "50", text: "Baja (k = 50 W/m·K)" }
+          ], String(state.s20_3.k1), v => { state.s20_3.k1 = parseFloat(v); });
+        } else if (state.s20_3.mode === "radiation") {
+          addSlider("radT", "Suhu Benda Pemancar (T)", 500, 3000, 50, state.s20_3.radTemp, "K", v => { state.s20_3.radTemp = v; });
+          addSlider("emis", "Emisivitas Permukaan (e)", 0.1, 1.0, 0.05, state.s20_3.emissivity, "", v => { state.s20_3.emissivity = v; });
+        }
+      } else if (subId === "21.1") {
+        addSelect("gas21_1", "Jenis Molekul Gas Ideal", Object.keys(GAS_DATA).map(k => ({
+          val: k, text: GAS_DATA[k].name
+        })), state.s21_1.gas, v => { state.s21_1.gas = v; });
+        addSlider("temp21_1", "Suhu Mutlak Gas (T)", 100, 1000, 10, state.s21_1.temp, "K", v => { state.s21_1.temp = v; });
+        addSlider("vol21_1", "Skala Sisi Kubus (d)", 0.75, 1.35, 0.05, state.s21_1.boxScale, "×", v => { state.s21_1.boxScale = v; });
+      } else if (subId === "21.2") {
+        addSelect("mol21_2", "Struktur Molekul Gas", [
+          { val: "diatomic", text: "Diatomik (H₂, N₂, O₂ — Pegas)" },
+          { val: "monoatomic", text: "Monoatomik (He, Ne, Ar — 1 Bola)" }
+        ], state.s21_2.molType, v => { state.s21_2.molType = v; });
+        addSlider("temp21_2", "Suhu Mutlak (T)", 20, 10000, 20, state.s21_2.temp, "K", v => { state.s21_2.temp = v; });
+        addButtons([
+          { text: "❄ 40 K (Translasi)", onClick: () => { state.s21_2.temp = 40; renderLeftControls("21.2"); } },
+          { text: "🌡 300 K (+Rotasi)", onClick: () => { state.s21_2.temp = 300; renderLeftControls("21.2"); } },
+          { text: "🔥 5000 K (+Vibrasi)", cls: "warm", onClick: () => { state.s21_2.temp = 5000; renderLeftControls("21.2"); } }
+        ]);
+      } else if (subId === "21.3") {
+        addSelect("gas21_3", "Jenis Molekul Gas", Object.keys(GAS_DATA).map(k => ({
+          val: k, text: GAS_DATA[k].name
+        })), state.s21_3.gas, v => { state.s21_3.gas = v; });
+        addSlider("temp21_3", "Suhu Gas (T)", 100, 1200, 10, state.s21_3.temp, "K", v => { state.s21_3.temp = v; });
+      }
+    }
+
+    function updateRightConceptPanel(subObj) {
+      document.getElementById("info-title").textContent = subObj.title;
+      document.getElementById("info-desc").textContent = subObj.desc;
+      document.getElementById("info-formula").innerHTML =
+        subObj.formulas.map(f => `<div>${f}</div>`).join("") +
+        `<div class="formula-sub">${subObj.formulaNote}</div>`;
+      document.getElementById("chart-title").textContent = subObj.chartTitle;
+      document.getElementById("chart-subtitle").textContent = subObj.chartSub;
+      document.getElementById("info-pitfall").textContent = subObj.pitfall;
+    }
+
+    function selectSubmodule(subId) {
+      state.subId = subId;
+      state.simTime = 0;
+
+      // Highlight tombol submenu
+      document.querySelectorAll(".sub-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sub === subId);
+      });
+
+      const subObj = CURRICULUM[state.chapter].submodules.find(s => s.id === subId);
+      updateRightConceptPanel(subObj);
+      renderLeftControls(subId);
+      buildSubmoduleScene(subId);
+    }
+
+    function selectChapter(chapNum) {
+      state.chapter = chapNum;
+      document.querySelectorAll(".chapter-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.chapter) === chapNum);
+      });
+
+      const subBar = document.getElementById("submodule-bar");
+      const subs = CURRICULUM[chapNum].submodules;
+      subBar.innerHTML = subs.map(s => `
+        <button class="sub-btn" data-sub="${s.id}">${s.label}</button>
+      `).join("");
+
+      subBar.querySelectorAll(".sub-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectSubmodule(btn.dataset.sub));
+      });
+
+      selectSubmodule(subs[0].id);
+    }
+
+    // Event Listeners Navigasi & Kontrol Global
+    document.querySelectorAll(".chapter-btn").forEach(btn => {
+      btn.addEventListener("click", () => selectChapter(Number(btn.dataset.chapter)));
+    });
+
+    document.getElementById("btn-play-pause").addEventListener("click", e => {
+      state.paused = !state.paused;
+      e.target.textContent = state.paused ? "▶ Lanjut" : "⏸ Jeda";
+      e.target.classList.toggle("primary", !state.paused);
+    });
+
+    document.getElementById("btn-reset-sim").addEventListener("click", () => {
+      if (state.subId === "19.1") { state.s19_1 = { tA: 85, tB: 15, tC: 25, probeMode: "none", heatPulses: [] }; }
+      if (state.subId === "19.2") { state.s19_2.temp = 25; }
+      if (state.subId === "19.3") { state.s19_3.airTemp = 10.0; }
+      if (state.subId === "20.1") { state.s20_1.heatAdded = 0; state.s20_1.autoHeat = true; }
+      if (state.subId === "20.2") { state.s20_2.progress = 0; state.s20_2.dir = 1; }
+      if (state.subId === "20.3") { state.s20_3.th = 400; state.s20_3.tc = 20; state.s20_3.radTemp = 1200; }
+      if (state.subId === "21.1") { state.s21_1.temp = 300; state.s21_1.boxScale = 1.0; }
+      if (state.subId === "21.2") { state.s21_2.temp = 300; }
+      if (state.subId === "21.3") { state.s21_3.temp = 300; }
+      selectSubmodule(state.subId);
+    });
+
+    document.getElementById("btn-toggle-labels").addEventListener("click", e => {
+      state.showLabels = !state.showLabels;
+      e.target.textContent = `🏷 Label 3D: ${state.showLabels ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active-mode", state.showLabels);
+      activeLabels3D.forEach(l => {
+        l.el.style.display = state.showLabels ? "block" : "none";
+      });
+    });
+
+    document.getElementById("btn-reset-cam").addEventListener("click", () => {
+      resetCameraForSubmodule(state.subId);
+    });
+
+    // Penyesuaian ukuran kanvas responsif
+    function handleResize() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+    }
+    window.addEventListener("resize", handleResize);
+
+    // Loop Animasi Utama
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!state.paused) {
+        state.simTime += dt;
+        updateSimulation(dt);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedLabels();
+      renderMiniChart();
+    }
+
+    // Mulai Aplikasi saat Window Loaded
+    window.onload = function () {
+      handleResize();
+      selectChapter(19);
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
