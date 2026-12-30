@@ -106,16 +106,6 @@
       color: #0f172a;
     }
 
-    .brand-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-
     .chapter-tabs {
       display: flex;
       gap: 7px;
@@ -200,7 +190,7 @@
     /* Workspace 3 Kolom Proporsional */
     .workspace {
       display: grid;
-      grid-template-columns: 315px 1fr 390px;
+      grid-template-columns: 325px 1fr 415px;
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -574,7 +564,7 @@
 
     .concept-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 600;
       color: #0f172a;
       margin-bottom: 6px;
@@ -582,9 +572,9 @@
     }
 
     .concept-desc {
-      font-size: 13.5px;
+      font-size: 14px;
       color: #334155;
-      line-height: 1.6;
+      line-height: 1.62;
       text-align: left;
     }
 
@@ -595,23 +585,37 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #0c4a6e;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .formula-box > div {
       white-space: normal;
       word-break: break-word;
+      line-height: 1.55;
     }
+
+    .formula-box sub, .formula-box sup,
+    .concept-desc sub, .concept-desc sup,
+    .pitfall-text sub, .pitfall-text sup,
+    .data-cell-label sub, .data-cell-label sup,
+    .data-cell-value sub, .data-cell-value sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .formula-box sup, .concept-desc sup, .pitfall-text sup, .data-cell-value sup { top: -0.45em; }
+    .formula-box sub, .concept-desc sub, .pitfall-text sub, .data-cell-label sub { bottom: -0.22em; }
 
     .formula-sub {
       font-family: 'Nunito', sans-serif;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #0369a1;
       margin-top: 2px;
@@ -667,10 +671,10 @@
     }
 
     .pitfall-text {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #78350f;
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     /* Scrollbar halus */
@@ -823,8 +827,8 @@
             title: "Hukum Ke-Nol Termodinamika & Kesetimbangan Termal",
             desc: "Jika benda A dan benda B masing-masing berada dalam kesetimbangan termal dengan benda ketiga C (termometer), maka A dan B berada dalam kesetimbangan termal satu sama lain. Ketika dua benda bersuhu berbeda disentuhkan, energi kalor berpindah secara spontan dari suhu tinggi ke suhu rendah hingga keduanya mencapai suhu akhir yang sama.",
             formulas: [
-              "Jika T_A = T_C dan T_B = T_C, maka T_A = T_B",
-              "Q_lepas + Q_terima = 0  ⇒  m_A c_A ΔT_A + m_B c_B ΔT_B = 0"
+              "Jika T<sub>A</sub> = T<sub>C</sub> dan T<sub>B</sub> = T<sub>C</sub>, maka T<sub>A</sub> = T<sub>B</sub>",
+              "Q<sub>lepas</sub> + Q<sub>terima</sub> = 0 &nbsp;⇒&nbsp; m<sub>A</sub>c<sub>A</sub>ΔT<sub>A</sub> + m<sub>B</sub>c<sub>B</sub>ΔT<sub>B</sub> = 0"
             ],
             formulaNote: "Kesetimbangan termal berarti tidak ada lagi aliran energi kalor neto.",
             chartTitle: "Kurva Evolusi Suhu T(t)",
@@ -837,8 +841,8 @@
             title: "Pemuaian Termal Zat Padat & Strip Bimetal",
             desc: "Kenaikan suhu memperbesar amplitudo getaran asimetris atom di sekitar posisi setimbangnya sehingga jarak rata-rata antaratom membesar. Akibatnya, seluruh dimensi benda padat (termasuk rongga atau lubang di dalamnya) ikut memuai. Pada strip bimetal, dua logam dengan koefisien muai linear α berbeda dikeling menjadi satu sehingga melengkung saat dipanaskan.",
             formulas: [
-              "ΔL = α L_i ΔT   |   ΔA = 2α A_i ΔT   |   ΔV = β V_i ΔT",
-              "α_kuningan = 19×10⁻⁶ /°C  >  α_baja = 11×10⁻⁶ /°C"
+              "ΔL = α L<sub>i</sub> ΔT &nbsp;|&nbsp; ΔA = 2α A<sub>i</sub> ΔT &nbsp;|&nbsp; ΔV = β V<sub>i</sub> ΔT",
+              "α<sub>kuningan</sub> = 19×10<sup>−6</sup> /°C &nbsp;&gt;&nbsp; α<sub>baja</sub> = 11×10<sup>−6</sup> /°C"
             ],
             formulaNote: "Koefisien muai volume isotropik β ≈ 3α.",
             chartTitle: "Pertambahan Panjang Relatif (ΔL/L₀)",
@@ -849,10 +853,10 @@
             id: "19.3",
             label: "Anomali Air (0°C - 10°C)",
             title: "Perilaku Anomali Air pada Rentang 0°C – 10°C",
-            desc: "Berbeda dengan sebagian besar cairan, air menyusut saat dipanaskan dari 0°C hingga 4°C karena runtuhnya struktur ikatan hidrogen terbuka menyerupai kristal es. Massa jenis air mencapai nilai maksimum ρ = 1,000 g/cm³ tepat pada suhu 4°C. Akibatnya, danau membeku dari permukaan atas terlebih dahulu sementara air di dasar tetap 4°C.",
+            desc: "Berbeda dengan sebagian besar cairan, air menyusut saat dipanaskan dari 0°C hingga 4°C karena runtuhnya struktur ikatan hidrogen terbuka menyerupai kristal es. Massa jenis air mencapai nilai maksimum ρ = 1,000 g/cm<sup>3</sup> tepat pada suhu 4°C. Akibatnya, danau membeku dari permukaan atas terlebih dahulu sementara air di dasar tetap 4°C.",
             formulas: [
-              "ρ_maks = 1,000 g/cm³ (1000 kg/m³) pada T = 4,0 °C",
-              "0°C ≤ T < 4°C : dρ/dT > 0  |  T > 4°C : dρ/dT < 0"
+              "ρ<sub>maks</sub> = 1,000 g/cm<sup>3</sup> (1000 kg/m<sup>3</sup>) pada T = 4,0 °C",
+              "0°C ≤ T &lt; 4°C : dρ/dT &gt; 0 &nbsp;|&nbsp; T &gt; 4°C : dρ/dT &lt; 0"
             ],
             formulaNote: "Melindungi ekosistem akuatik di dasar danau saat musim dingin.",
             chartTitle: "Massa Jenis Air ρ vs Suhu T",
@@ -868,10 +872,10 @@
             id: "20.1",
             label: "Perubahan Fase & Kalor Laten",
             title: "Kalorimetri, Perubahan Fase & Kalor Laten",
-            desc: "Saat zat menerima kalor, energinya dapat menaikkan suhu (kalor sensibel Q = mcΔT) atau memutus ikatan antarmolekul pada suhu tetap selama perubahan fase (kalor laten Q = ±mL). Pada 1,00 g H₂O dari −30°C hingga 120°C, terjadi lima tahap pemanasan: es padat (A), peleburan di 0°C (B), air cair (C), penguapan di 100°C (D), dan uap panas (E).",
+            desc: "Saat zat menerima kalor, energinya dapat menaikkan suhu (kalor sensibel Q = mcΔT) atau memutus ikatan antarmolekul pada suhu tetap selama perubahan fase (kalor laten Q = ±mL). Pada 1,00 g H<sub>2</sub>O dari −30°C hingga 120°C, terjadi lima tahap pemanasan: es padat (A), peleburan di 0°C (B), air cair (C), penguapan di 100°C (D), dan uap panas (E).",
             formulas: [
-              "Q = m c ΔT  (Perubahan suhu)   |   Q = ± m L  (Perubahan fase)",
-              "L_f (es) = 3,33×10⁵ J/kg   |   L_v (air) = 2,26×10⁶ J/kg"
+              "Q = m c ΔT (Perubahan suhu) &nbsp;|&nbsp; Q = ± m L (Perubahan fase)",
+              "L<sub>f</sub> (es) = 3,33×10<sup>5</sup> J/kg &nbsp;|&nbsp; L<sub>v</sub> (air) = 2,26×10<sup>6</sup> J/kg"
             ],
             formulaNote: "Kalor penguapan air (2260 J/g) jauh lebih besar daripada kalor leburnya (333 J/g).",
             chartTitle: "Kurva Pemanasan H₂O (T vs Q)",
@@ -882,10 +886,10 @@
             id: "20.2",
             label: "Proses Gas & Diagram PV",
             title: "Hukum Pertama Termodinamika & Proses Gas",
-            desc: "Perubahan energi dalam sistem (ΔE_int) sama dengan jumlah kalor (Q) yang masuk ke sistem ditambah kerja (W) yang dilakukan pada sistem. Keempat proses kuasi-statik ideal—Isobarik (P tetap), Isovolumetrik (V tetap), Isotermal (T tetap), dan Adiabatik (Q = 0)—membentuk lintasan khas pada diagram tekanan-volume (PV).",
+            desc: "Perubahan energi dalam sistem (ΔE<sub>int</sub>) sama dengan jumlah kalor (Q) yang masuk ke sistem ditambah kerja (W) yang dilakukan pada sistem. Keempat proses kuasi-statik ideal—Isobarik (P tetap), Isovolumetrik (V tetap), Isotermal (T tetap), dan Adiabatik (Q = 0)—membentuk lintasan khas pada diagram tekanan-volume (PV).",
             formulas: [
-              "ΔE_int = Q + W   |   W = −∫ P dV   |   ΔE_int = n C_V ΔT",
-              "Adiabatik: P V^γ = konstan  (γ = C_P / C_V = 1,67 monoatomik)"
+              "ΔE<sub>int</sub> = Q + W &nbsp;|&nbsp; W = −∫ P dV &nbsp;|&nbsp; ΔE<sub>int</sub> = n C<sub>V</sub> ΔT",
+              "Adiabatik: P V<sup>γ</sup> = konstan &nbsp;(γ = C<sub>P</sub> / C<sub>V</sub> = 1,67 monoatomik)"
             ],
             formulaNote: "Konvensi Serway: W > 0 jika gas dikompresi, W < 0 jika gas memuai.",
             chartTitle: "Diagram Tekanan-Volume (P–V)",
@@ -898,8 +902,8 @@
             title: "Mekanisme Perpindahan Energi Kalor",
             desc: "Energi termal berpindah melalui tiga mekanisme utama: (1) Konduksi melalui tumbukan atom dan elektron bebas tanpa perpindahan massa makroskopik; (2) Konveksi melalui aliran massa fluida akibat perbedaan massa jenis karena pemanasan; dan (3) Radiasi gelombang elektromagnetik yang tidak memerlukan medium perantara.",
             formulas: [
-              "Konduksi: P = k A |dT/dx|   |   T_antar = (k₁L₂T_h + k₂L₁T_c)/(k₁L₂ + k₂L₁)",
-              "Radiasi Stefan-Boltzmann: P = σ A e T⁴   (σ = 5,67×10⁻⁸ W/m²·K⁴)"
+              "Konduksi: P = k A |dT/dx| &nbsp;|&nbsp; T<sub>antar</sub> = (k<sub>1</sub>L<sub>2</sub>T<sub>h</sub> + k<sub>2</sub>L<sub>1</sub>T<sub>c</sub>) / (k<sub>1</sub>L<sub>2</sub> + k<sub>2</sub>L<sub>1</sub>)",
+              "Radiasi Stefan-Boltzmann: P = σ A e T<sup>4</sup> &nbsp;(σ = 5,67×10<sup>−8</sup> W/m<sup>2</sup>·K<sup>4</sup>)"
             ],
             formulaNote: "Laju radiasi sangat sensitif terhadap suhu mutlak T (pangkat empat).",
             chartTitle: "Profil Suhu / Daya Termal",
@@ -917,41 +921,41 @@
             title: "Model Molekuler Gas Ideal & Tekanan Kinetik",
             desc: "Tekanan gas pada dinding wadah timbul dari impuls tumbukan lenting sempurna jutaan molekul per detik. Teori kinetik menghubungkan besaran makroskopik (tekanan P dan suhu mutlak T) secara langsung dengan energi kinetik translasi rata-rata molekul tunggal.",
             formulas: [
-              "P = (2/3)(N/V)(½ m₀ v̄²)   |   K_rata = ½ m₀ v̄² = (3/2) k_B T",
-              "v_rms = √(3 k_B T / m₀) = √(3 R T / M)"
+              "P = (2/3)(N/V)(½ m<sub>0</sub> v̄<sup>2</sup>) &nbsp;|&nbsp; K<sub>rata</sub> = ½ m<sub>0</sub> v̄<sup>2</sup> = (3/2) k<sub>B</sub> T",
+              "v<sub>rms</sub> = √(3 k<sub>B</sub> T / m<sub>0</sub>) = √(3 R T / M)"
             ],
-            formulaNote: "k_B = 1,38×10⁻²³ J/K, R = 8,314 J/mol·K.",
+            formulaNote: "k<sub>B</sub> = 1,38×10<sup>−23</sup> J/K, &nbsp;R = 8,314 J/mol·K.",
             chartTitle: "Kelajuan v_rms Berbagai Gas",
             chartSub: "Pada Suhu T Aktif",
-            pitfall: "Pada suhu T yang sama, molekul gas ringan (seperti H₂ atau He) dan gas berat (seperti O₂ atau CO₂) memiliki energi kinetik translasi rata-rata yang SAMA, tetapi kelajuan v_rms gas ringan jauh lebih besar!"
+            pitfall: "Pada suhu T yang sama, molekul gas ringan (seperti H<sub>2</sub> atau He) dan gas berat (seperti O<sub>2</sub> atau CO<sub>2</sub>) memiliki energi kinetik translasi rata-rata yang SAMA, tetapi kelajuan v<sub>rms</sub> gas ringan jauh lebih besar!"
           },
           {
             id: "21.2",
             label: "Ekipartisi Energi Molekul",
             title: "Teorema Ekipartisi Energi & Kalor Jenis Molar",
-            desc: "Setiap derajat kebebasan molekul yang berkontribusi kuadratik terhadap energi menyumbang rata-rata ½ k_B T per molekul (atau ½ R per mol) pada energi dalam gas. Pada molekul diatomik (seperti H₂ atau N₂), mekanika kuantum membekukan derajat kebebasan rotasi pada suhu sangat rendah dan vibrasi pada suhu ruang, sehingga C_V meningkat bertahap terhadap suhu.",
+            desc: "Setiap derajat kebebasan molekul yang berkontribusi kuadratik terhadap energi menyumbang rata-rata ½ k<sub>B</sub>T per molekul (atau ½ R per mol) pada energi dalam gas. Pada molekul diatomik (seperti H<sub>2</sub> atau N<sub>2</sub>), mekanika kuantum membekukan derajat kebebasan rotasi pada suhu sangat rendah dan vibrasi pada suhu ruang, sehingga C<sub>V</sub> meningkat bertahap terhadap suhu.",
             formulas: [
-              "E_int = (f/2) n R T   |   C_V = (f/2) R   |   C_P = C_V + R",
+              "E<sub>int</sub> = (f/2) n R T &nbsp;|&nbsp; C<sub>V</sub> = (f/2) R &nbsp;|&nbsp; C<sub>P</sub> = C<sub>V</sub> + R",
               "Diatomik: f = 3 (translasi) → f = 5 (+rotasi) → f = 7 (+vibrasi)"
             ],
             formulaNote: "Tangga kuantum kapasitas kalor membuktikan sifat diskrit tingkat energi molekul.",
             chartTitle: "Kurva Logaritmik C_V/R vs Suhu T",
             chartSub: "Aktivasi Derajat Kebebasan",
-            pitfall: "Tidak semua derajat kebebasan aktif pada suhu ruang! Pada suhu 300 K, molekul diatomik memiliki C_V ≈ (5/2)R (translasi + rotasi aktif), sedangkan mode vibrasi baru aktif pada suhu ribuan Kelvin."
+            pitfall: "Tidak semua derajat kebebasan aktif pada suhu ruang! Pada suhu 300 K, molekul diatomik memiliki C<sub>V</sub> ≈ (5/2)R (translasi + rotasi aktif), sedangkan mode vibrasi baru aktif pada suhu ribuan Kelvin."
           },
           {
             id: "21.3",
             label: "Distribusi Kelajuan Maxwell",
             title: "Distribusi Kelajuan Molekul Maxwell-Boltzmann",
-            desc: "Molekul-molekul dalam gas ideal tidak bergerak dengan kelajuan seragam, melainkan tersebar mengikuti fungsi distribusi Maxwell-Boltzmann N_v. Kurva ini bersifat asimetris dengan ekor panjang ke arah kelajuan tinggi, sehingga kelajuan akar kuadrat rata-rata (v_rms) selalu lebih besar daripada kelajuan rata-rata (v_avg) dan kelajuan paling mungkin (v_mp).",
+            desc: "Molekul-molekul dalam gas ideal tidak bergerak dengan kelajuan seragam, melainkan tersebar mengikuti fungsi distribusi Maxwell-Boltzmann N<sub>v</sub>. Kurva ini bersifat asimetris dengan ekor panjang ke arah kelajuan tinggi, sehingga kelajuan akar kuadrat rata-rata (v<sub>rms</sub>) selalu lebih besar daripada kelajuan rata-rata (v<sub>avg</sub>) dan kelajuan paling mungkin (v<sub>mp</sub>).",
             formulas: [
-              "N_v = 4π N (m₀ / 2π k_B T)^(3/2) v² exp(−m₀ v² / 2 k_B T)",
-              "v_mp = √(2RT/M)  <  v_avg = √(8RT/πM)  <  v_rms = √(3RT/M)"
+              "N<sub>v</sub> = 4π N (m<sub>0</sub> / 2π k<sub>B</sub> T)<sup>3/2</sup> v<sup>2</sup> exp(−m<sub>0</sub> v<sup>2</sup> / 2 k<sub>B</sub> T)",
+              "v<sub>mp</sub> = √(2RT/M) &nbsp;&lt;&nbsp; v<sub>avg</sub> = √(8RT/πM) &nbsp;&lt;&nbsp; v<sub>rms</sub> = √(3RT/M)"
             ],
-            formulaNote: "Perbandingan: v_mp : v_avg : v_rms = 1,00 : 1,13 : 1,22.",
+            formulaNote: "Perbandingan: v<sub>mp</sub> : v<sub>avg</sub> : v<sub>rms</sub> = 1,00 : 1,13 : 1,22.",
             chartTitle: "Kurva Distribusi Maxwell-Boltzmann",
             chartSub: "v_mp, v_avg, dan v_rms",
-            pitfall: "Kelajuan rata-rata molekul (v_avg) TIDAK sama dengan kelajuan paling mungkin (v_mp = puncak kurva) maupun kelajuan akar rata-rata kuadrat (v_rms). Karena kurva menceng ke kanan, selalu berlaku v_rms > v_avg > v_mp."
+            pitfall: "Kelajuan rata-rata molekul (v<sub>avg</sub>) TIDAK sama dengan kelajuan paling mungkin (v<sub>mp</sub> = puncak kurva) maupun kelajuan akar rata-rata kuadrat (v<sub>rms</sub>). Karena kurva menceng ke kanan, selalu berlaku v<sub>rms</sub> &gt; v<sub>avg</sub> &gt; v<sub>mp</sub>."
           }
         ]
       }
@@ -972,65 +976,66 @@
         tA: 85,
         tB: 15,
         tC: 25,
-        probeMode: "none", // "none" | "A" | "B" | "AB"
+        probeMode: "none",
         heatPulses: []
       },
 
       // 19.2 Pemuaian & Bimetal
       s19_2: {
-        mode: "plate", // "plate" | "bimetal"
+        mode: "plate",
         temp: 25,
-        material: "kuningan" // kuningan | aluminium | baja
+        material: "kuningan"
       },
 
       // 19.3 Anomali Air
       s19_3: {
         airTemp: 10.0,
-        layers: [10, 10, 10, 10, 10], // permukaan ke dasar
+        layers: [10, 10, 10, 10, 10],
         iceThickness: 0
       },
 
       // 20.1 Perubahan Fase
       s20_1: {
-        heatAdded: 0, // Joule untuk 1.00 g H2O (0 s/d 3075 J)
-        heatingRate: 180, // J/s
+        heatAdded: 0,
+        heatingRate: 180,
         autoHeat: true
       },
 
       // 20.2 Proses Gas & Diagram PV
       s20_2: {
-        process: "isobaric", // isobaric | isovolumetric | isothermal | adiabatic
+        process: "isobaric",
         targetRatio: 1.8,
-        progress: 0, // 0..1
+        progress: 0,
         dir: 1,
-        P0: 100, // kPa
-        V0: 2.0, // Liter
-        T0: 300, // K
+        P0: 100,
+        V0: 2.0,
+        T0: 300,
         history: []
       },
 
       // 20.3 Konduksi, Konveksi & Radiasi
       s20_3: {
-        mode: "conduction", // conduction | convection | radiation
+        mode: "conduction",
         th: 400,
         tc: 20,
-        k1: 401, // Tembaga
-        k2: 50,  // Baja
-        radTemp: 1200, // K
+        k1: 401,
+        k2: 50,
+        radTemp: 1200,
         emissivity: 0.90
       },
 
-      // 21.1 Tumbukan & Tekanan
+      // 21.1 Tumbukan & Tekanan (dengan variasi jumlah partikel N)
       s21_1: {
         temp: 300,
         boxScale: 1.0,
         gas: "N2",
+        numParticles: 45,
         wallFlash: 0
       },
 
       // 21.2 Ekipartisi Energi
       s21_2: {
-        molType: "diatomic", // monoatomic | diatomic
+        molType: "diatomic",
         temp: 300
       },
 
@@ -1097,18 +1102,15 @@
     warmLight.position.set(0, 1.5, 0);
     scene.add(warmLight);
 
-    // Grup utama tempat objek 3D tiap submodul dirender
     const simGroup = new THREE.Group();
     scene.add(simGroup);
 
-    // Koleksi label 3D aktif: [{ id, text, obj, offset: Vector3, styleClass }]
     let activeLabels3D = [];
     let sceneObjects = {};
 
     function clearSimScene() {
       while (simGroup.children.length > 0) {
-        const child = simGroup.children[0];
-        simGroup.remove(child);
+        simGroup.remove(simGroup.children[0]);
       }
       activeLabels3D = [];
       sceneObjects = {};
@@ -1166,9 +1168,6 @@
       controls.update();
     }
 
-    // =========================================================================
-    // HELPER PEMBUATAN GEOMETRI & WARNA SUHU
-    // =========================================================================
     function tempToColor(tempC, minC = 0, maxC = 100) {
       const t = Math.max(0, Math.min(1, (tempC - minC) / (maxC - minC)));
       const c = new THREE.Color();
@@ -1209,9 +1208,7 @@
       clearSimScene();
       resetCameraForSubmodule(subId);
 
-      // -----------------------------------------------------------------------
       // 19.1 HUKUM KE-NOL & KESETIMBANGAN TERMAL
-      // -----------------------------------------------------------------------
       if (subId === "19.1") {
         simGroup.add(createLabTable(9.2, 4.8));
 
@@ -1231,7 +1228,6 @@
         blockB.receiveShadow = true;
         simGroup.add(blockB);
 
-        // Termometer Digital C dengan probe logam
         const thermoGroup = new THREE.Group();
         const bodyMesh = new THREE.Mesh(
           new THREE.BoxGeometry(0.75, 1.35, 0.25),
@@ -1259,7 +1255,6 @@
         thermoGroup.position.set(0, 0.2, 0.9);
         simGroup.add(thermoGroup);
 
-        // Partikel aliran kalor
         const pulses = [];
         const pulseGeo = new THREE.SphereGeometry(0.09, 12, 12);
         const pulseMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
@@ -1276,13 +1271,10 @@
         registerLabel("bC", `Termometer C (${state.s19_1.tC.toFixed(1)}°C)`, thermoGroup, new THREE.Vector3(0, 2.9, 0));
       }
 
-      // -----------------------------------------------------------------------
       // 19.2 PEMUAIAN TERMAL & BIMETAL
-      // -----------------------------------------------------------------------
       else if (subId === "19.2") {
         simGroup.add(createLabTable(9.4, 5.0));
 
-        // Mode A: Pelat Logam Berlubang & Kisi Atom 3D
         const plateGroup = new THREE.Group();
         const atoms = [];
         const atomGeo = new THREE.SphereGeometry(0.14, 14, 14);
@@ -1294,7 +1286,6 @@
             const dx = c - (cols - 1) / 2;
             const dy = r - (rows - 1) / 2;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            // Lubang di tengah pelat (dist < 1.65)
             if (dist < 1.65) continue;
 
             const isRim = dist < 2.35;
@@ -1318,7 +1309,6 @@
           }
         }
 
-        // Cincin penunjuk diameter lubang
         const holeRing = new THREE.Mesh(
           new THREE.TorusGeometry(1.65 * spacing * 0.82, 0.028, 12, 48),
           new THREE.MeshBasicMaterial({ color: 0xfde047 })
@@ -1327,11 +1317,9 @@
         plateGroup.add(holeRing);
         simGroup.add(plateGroup);
 
-        // Mode B: Strip Bimetal Kuningan-Baja dalam Termostat
         const bimetalGroup = new THREE.Group();
         bimetalGroup.visible = false;
 
-        // Dudukan penjepit kiri
         const clamp = new THREE.Mesh(
           new THREE.BoxGeometry(0.7, 1.3, 1.2),
           new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6, roughness: 0.3 })
@@ -1340,7 +1328,6 @@
         clamp.castShadow = true;
         bimetalGroup.add(clamp);
 
-        // Kontak listrik kanan
         const contactTop = new THREE.Mesh(
           new THREE.SphereGeometry(0.16, 16, 16),
           new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x7f1d1d })
@@ -1355,7 +1342,6 @@
         contactBot.position.set(2.35, 0.75, 0);
         bimetalGroup.add(contactBot);
 
-        // Segmen bimetal (20 segmen berantai)
         const segCount = 24;
         const brassSegs = [];
         const steelSegs = [];
@@ -1382,20 +1368,15 @@
         registerLabel("biSteel", "Baja (α = 11×10⁻⁶/°C)", contactBot, new THREE.Vector3(-2.4, -0.45, 0), "cool-tag");
       }
 
-      // -----------------------------------------------------------------------
       // 19.3 ANOMALI AIR (0°C - 10°C)
-      // -----------------------------------------------------------------------
       else if (subId === "19.3") {
-        // Kolom penampang danau 3D transparan
         const tankW = 3.8, tankH = 4.2, tankD = 3.2;
 
-        // Dinding kaca tangki
         const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(tankW, tankH, tankD));
         const frameLines = new THREE.LineSegments(frameGeo, new THREE.LineBasicMaterial({ color: 0x7dd3fc }));
         frameLines.position.y = 0.6;
         simGroup.add(frameLines);
 
-        // 5 Lapisan air horizontal dari permukaan ke dasar
         const layerMeshes = [];
         const layerH = (tankH - 0.3) / 5;
         for (let i = 0; i < 5; i++) {
@@ -1412,7 +1393,6 @@
           layerMeshes.push(mesh);
         }
 
-        // Lapisan Es Kristal 3D di permukaan atas
         const iceMesh = new THREE.Mesh(
           new THREE.BoxGeometry(tankW - 0.04, 0.28, tankD - 0.04),
           new THREE.MeshStandardMaterial({
@@ -1428,7 +1408,6 @@
         iceMesh.visible = false;
         simGroup.add(iceMesh);
 
-        // Partikel konveksi dalam danau
         const convParticles = [];
         const pGeo = new THREE.SphereGeometry(0.075, 10, 10);
         for (let i = 0; i < 24; i++) {
@@ -1447,11 +1426,8 @@
         registerLabel("lakeBot", "Dasar Danau (T ≈ 4,0°C)", layerMeshes[4], new THREE.Vector3(0, -0.35, 0));
       }
 
-      // -----------------------------------------------------------------------
       // 20.1 PERUBAHAN FASE & KALOR LATEN
-      // -----------------------------------------------------------------------
       else if (subId === "20.1") {
-        // Dudukan Pemanas Elektrik
         const heaterBase = new THREE.Mesh(
           new THREE.CylinderGeometry(1.75, 1.95, 0.45, 32),
           new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.4 })
@@ -1468,7 +1444,6 @@
         coil.position.y = -1.02;
         simGroup.add(coil);
 
-        // Silinder Kaca Transparan
         const cylH = 4.2, cylR = 1.45;
         const glassCyl = new THREE.Mesh(
           new THREE.CylinderGeometry(cylR, cylR, cylH, 32, 1, true),
@@ -1483,7 +1458,6 @@
         glassCyl.position.y = 1.1;
         simGroup.add(glassCyl);
 
-        // Piston Penutup Atas yang dapat naik saat menjadi uap
         const piston = new THREE.Mesh(
           new THREE.CylinderGeometry(cylR - 0.04, cylR - 0.04, 0.22, 32),
           new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.25 })
@@ -1491,7 +1465,6 @@
         piston.position.y = 1.2;
         simGroup.add(piston);
 
-        // Volume Air Cair
         const waterMesh = new THREE.Mesh(
           new THREE.CylinderGeometry(cylR - 0.06, cylR - 0.06, 1.35, 32),
           new THREE.MeshPhysicalMaterial({
@@ -1504,7 +1477,6 @@
         waterMesh.position.y = -0.32;
         simGroup.add(waterMesh);
 
-        // Kubus-kubus Es Kristal
         const iceCubes = [];
         const cubeGeo = new THREE.BoxGeometry(0.58, 0.58, 0.58);
         const cubeMat = new THREE.MeshStandardMaterial({
@@ -1526,7 +1498,6 @@
           iceCubes.push({ mesh: m, basePos: new THREE.Vector3(x, y, z) });
         });
 
-        // Molekul / Gelembung Uap
         const vaporMols = [];
         const vGeo = new THREE.SphereGeometry(0.08, 10, 10);
         const vMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
@@ -1551,11 +1522,8 @@
         registerLabel("pPiston", "Piston Bebas (P = 1 atm)", piston, new THREE.Vector3(0, 0.35, 0));
       }
 
-      // -----------------------------------------------------------------------
       // 20.2 PROSES GAS & DIAGRAM PV
-      // -----------------------------------------------------------------------
       else if (subId === "20.2") {
-        // Reservoir Termal Bawah
         const reservoir = new THREE.Mesh(
           new THREE.CylinderGeometry(1.8, 1.9, 0.4, 32),
           new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x9a3412, emissiveIntensity: 0.6 })
@@ -1563,7 +1531,6 @@
         reservoir.position.y = -1.35;
         simGroup.add(reservoir);
 
-        // Dinding Silinder
         const cylR = 1.5, cylH = 4.4;
         const cylMat = new THREE.MeshPhysicalMaterial({
           color: 0x93c5fd,
@@ -1576,7 +1543,6 @@
         cylinder.position.y = 1.05;
         simGroup.add(cylinder);
 
-        // Piston Bergerak + Batang
         const pistonGroup = new THREE.Group();
         const disc = new THREE.Mesh(
           new THREE.CylinderGeometry(cylR - 0.03, cylR - 0.03, 0.25, 32),
@@ -1591,7 +1557,6 @@
         pistonGroup.position.y = 0.8;
         simGroup.add(pistonGroup);
 
-        // Partikel Gas Ideal di dalam Silinder
         const gasParticles = [];
         const pGeo = new THREE.SphereGeometry(0.085, 10, 10);
         for (let i = 0; i < 42; i++) {
@@ -1614,11 +1579,8 @@
         registerLabel("pvRes", "Reservoir / Isolator", reservoir, new THREE.Vector3(1.6, 0, 0), "warm-tag");
       }
 
-      // -----------------------------------------------------------------------
       // 20.3 KONDUKSI, KONVEKSI & RADIASI
-      // -----------------------------------------------------------------------
       else if (subId === "20.3") {
-        // Group 1: Konduksi
         const condGroup = new THREE.Group();
         const hotRes = new THREE.Mesh(
           new THREE.BoxGeometry(0.8, 3.0, 2.8),
@@ -1634,7 +1596,6 @@
         coldRes.position.set(2.6, 1.3, 0);
         condGroup.add(coldRes);
 
-        // Pelat 1 & Pelat 2 dengan segmen gradien warna
         const slab1Segs = [], slab2Segs = [];
         for (let i = 0; i < 6; i++) {
           const m1 = new THREE.Mesh(
@@ -1655,7 +1616,6 @@
         }
         simGroup.add(condGroup);
 
-        // Group 2: Konveksi Ruangan 3D
         const convGroup = new THREE.Group();
         convGroup.visible = false;
         const roomEdges = new THREE.LineSegments(
@@ -1688,7 +1648,6 @@
         }
         simGroup.add(convGroup);
 
-        // Group 3: Radiasi Benda Hitam
         const radGroup = new THREE.Group();
         radGroup.visible = false;
         const starSphere = new THREE.Mesh(
@@ -1729,9 +1688,7 @@
         registerLabel("tMid", "Antarmuka (T)", slab2Segs[0], new THREE.Vector3(-0.18, 1.75, 0));
       }
 
-      // -----------------------------------------------------------------------
-      // 21.1 TUMBUKAN MOLEKUL & TEKANAN
-      // -----------------------------------------------------------------------
+      // 21.1 TUMBUKAN MOLEKUL & TEKANAN (Maks 150 partikel untuk variasi jumlah N)
       else if (subId === "21.1") {
         const baseSize = 3.6;
         const boxGroup = new THREE.Group();
@@ -1743,7 +1700,6 @@
         );
         boxGroup.add(boxEdges);
 
-        // Dinding depan transparan yang berkilat saat ditumbuk
         const frontWallMat = new THREE.MeshBasicMaterial({
           color: 0x38bdf8,
           transparent: true,
@@ -1754,10 +1710,9 @@
         frontWall.position.z = baseSize / 2;
         boxGroup.add(frontWall);
 
-        // Molekul gas ideal di dalam kubus
         const mols = [];
         const mGeo = new THREE.SphereGeometry(0.11, 12, 12);
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 150; i++) {
           const mat = new THREE.MeshStandardMaterial({
             color: GAS_DATA[state.s21_1.gas].color,
             roughness: 0.25,
@@ -1769,9 +1724,9 @@
             (Math.random() - 0.5) * (baseSize - 0.4),
             (Math.random() - 0.5) * (baseSize - 0.4)
           );
+          m.visible = i < state.s21_1.numParticles;
           boxGroup.add(m);
 
-          // Arah kecepatan acak satuan
           const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
           mols.push({ mesh: m, dir: v, speedFactor: 0.65 + Math.random() * 0.7 });
         }
@@ -1781,11 +1736,8 @@
         registerLabel("boxWall", "Dinding Sensor Tekanan (P)", frontWall, new THREE.Vector3(0, 1.95, 0));
       }
 
-      // -----------------------------------------------------------------------
       // 21.2 EKIPARTISI ENERGI MOLEKUL
-      // -----------------------------------------------------------------------
       else if (subId === "21.2") {
-        // Molekul Monoatomik (1 Bola)
         const monoGroup = new THREE.Group();
         const monoAtom = new THREE.Mesh(
           new THREE.SphereGeometry(0.85, 32, 32),
@@ -1794,7 +1746,6 @@
         monoGroup.add(monoAtom);
         simGroup.add(monoGroup);
 
-        // Molekul Diatomik (2 Bola + Pegas Vibrasi)
         const diaGroup = new THREE.Group();
         diaGroup.visible = false;
 
@@ -1810,14 +1761,12 @@
         );
         atom2.position.x = 1.25;
 
-        // Pegas penghubung (silinder fleksibel + cincin ulir)
         const springRod = new THREE.Mesh(
           new THREE.CylinderGeometry(0.14, 0.14, 2.5, 16),
           new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 })
         );
         springRod.rotation.z = Math.PI / 2;
 
-        // Sumbu rotasi putus-putus
         const axisY = new THREE.Mesh(
           new THREE.CylinderGeometry(0.025, 0.025, 3.4, 8),
           new THREE.MeshBasicMaterial({ color: 0x64748b })
@@ -1830,9 +1779,7 @@
         registerLabel("molMode", "Derajat Kebebasan Aktif", diaGroup, new THREE.Vector3(0, 1.85, 0));
       }
 
-      // -----------------------------------------------------------------------
       // 21.3 DISTRIBUSI KELAJUAN MAXWELL
-      // -----------------------------------------------------------------------
       else if (subId === "21.3") {
         const boxSize = 4.2;
         const boxEdges = new THREE.LineSegments(
@@ -1842,11 +1789,9 @@
         boxEdges.position.y = 0.4;
         simGroup.add(boxEdges);
 
-        // 130 Molekul dengan kelajuan mengikuti sampel distribusi Maxwell-Boltzmann
         const mols = [];
         const mGeo = new THREE.SphereGeometry(0.075, 10, 10);
 
-        // Box-Muller untuk sampel normal 3D -> menghasilkan distribusi Maxwell sejati!
         function randNormal() {
           let u = 0, v = 0;
           while (u === 0) u = Math.random();
@@ -1858,7 +1803,7 @@
           const vx = randNormal();
           const vy = randNormal();
           const vz = randNormal();
-          const vNorm = Math.sqrt(vx * vx + vy * vy + vz * vz); // mean ~ 1.596
+          const vNorm = Math.sqrt(vx * vx + vy * vy + vz * vz);
 
           const mat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
           const m = new THREE.Mesh(mGeo, mat);
@@ -1882,9 +1827,7 @@
     function updateSimulation(dt) {
       const subId = state.subId;
 
-      // -----------------------------------------------------------------------
       // 19.1 HUKUM KE-NOL
-      // -----------------------------------------------------------------------
       if (subId === "19.1") {
         const s = state.s19_1;
         const { blockA, blockB, thermoGroup, pulses } = sceneObjects;
@@ -1955,16 +1898,14 @@
         document.getElementById("stage-status-badge").textContent = status;
 
         updateRightData([
-          { label: "Suhu Balok A (T_A)", val: `${s.tA.toFixed(1)} °C` },
-          { label: "Suhu Balok B (T_B)", val: `${s.tB.toFixed(1)} °C` },
-          { label: "Pembacaan C (T_C)", val: `${s.tC.toFixed(1)} °C` },
-          { label: "Selisih |T_A − T_B|", val: `${Math.abs(s.tA - s.tB).toFixed(1)} °C` }
+          { label: "Suhu Balok A (T<sub>A</sub>)", val: `${s.tA.toFixed(1)} °C` },
+          { label: "Suhu Balok B (T<sub>B</sub>)", val: `${s.tB.toFixed(1)} °C` },
+          { label: "Pembacaan C (T<sub>C</sub>)", val: `${s.tC.toFixed(1)} °C` },
+          { label: "Selisih |T<sub>A</sub> − T<sub>B</sub>|", val: `${Math.abs(s.tA - s.tB).toFixed(1)} °C` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 19.2 PEMUAIAN TERMAL & BIMETAL
-      // -----------------------------------------------------------------------
       else if (subId === "19.2") {
         const s = state.s19_2;
         const { plateGroup, atoms, holeRing, bimetalGroup, brassSegs, steelSegs, contactTop, contactBot } = sceneObjects;
@@ -1972,7 +1913,6 @@
         const alphaMap = { kuningan: 19e-6, aluminium: 24e-6, baja: 11e-6 };
         const alpha = alphaMap[s.material];
 
-        // Faktor pembesaran visual (eksagerasi agar jelas terlihat di 3D)
         const visualScale = 1 + dT * (alpha / 19e-6) * 0.00095;
         const amp = 0.012 + Math.max(0, (s.temp + 50) / 550) * 0.055;
 
@@ -1995,8 +1935,7 @@
           holeRing.scale.set(visualScale, visualScale, 1);
           updateLabelText("pHole", `Diameter Lubang: ${(100 * (1 + alpha * dT)).toFixed(3)}% D₀`, dT >= 0 ? "warm-tag" : "cool-tag");
         } else {
-          // Kelengkungan bimetal proporsional terhadap (α_kuningan - α_baja) * ΔT
-          const curvature = dT * 0.0022; // rad per unit panjang
+          const curvature = dT * 0.0022;
           const segCount = brassSegs.length;
           const totalL = 4.6;
           const segL = totalL / segCount;
@@ -2009,7 +1948,6 @@
             const cx = x + Math.cos(midAngle) * (segL * 0.5);
             const cy = y + Math.sin(midAngle) * (segL * 0.5);
 
-            // Kuningan di sisi bawah sehingga saat dipanaskan (memuai lebih besar) melengkung ke atas
             brassSegs[i].position.set(cx - nx * 0.056, cy - ny * 0.056, 0);
             brassSegs[i].rotation.z = midAngle;
 
@@ -2031,28 +1969,23 @@
 
         updateRightData([
           { label: "Suhu Benda (T)", val: `${s.temp} °C (ΔT=${dT >= 0 ? "+" : ""}${dT}°C)` },
-          { label: "Koefisien Muai (α)", val: `${(alpha * 1e6).toFixed(0)} ×10⁻⁶ /°C` },
-          { label: "Regangan (ΔL/L₀)", val: `${pctExp >= 0 ? "+" : ""}${pctExp.toFixed(3)} %` },
-          { label: "Pemuaian Luas (ΔA/A₀)", val: `${(2 * pctExp) >= 0 ? "+" : ""}${(2 * pctExp).toFixed(3)} %` }
+          { label: "Koefisien Muai (α)", val: `${(alpha * 1e6).toFixed(0)} ×10<sup>−6</sup> /°C` },
+          { label: "Regangan (ΔL/L<sub>0</sub>)", val: `${pctExp >= 0 ? "+" : ""}${pctExp.toFixed(3)} %` },
+          { label: "Pemuaian Luas (ΔA/A<sub>0</sub>)", val: `${(2 * pctExp) >= 0 ? "+" : ""}${(2 * pctExp).toFixed(3)} %` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 19.3 ANOMALI AIR (0°C - 10°C)
-      // -----------------------------------------------------------------------
       else if (subId === "19.3") {
         const s = state.s19_3;
         const { layerMeshes, iceMesh, convParticles } = sceneObjects;
 
-        // Model distribusi suhu 5 lapisan danau terhadap suhu udara permukaan
         const surfT = s.airTemp;
         let layerTemps = [];
         if (surfT >= 4.0) {
-          // Konveksi penuh sampai seluruh danau mendingin seragam menuju 4°C
           const mix = surfT;
           layerTemps = [mix, mix + 0.1, mix + 0.15, mix + 0.2, Math.max(4.0, mix + 0.25)];
         } else {
-          // Stratifikasi terbalik: permukaan 0..4°C mengapung di atas dasar 4°C
           layerTemps = [
             surfT,
             surfT + (4.0 - surfT) * 0.35,
@@ -2073,7 +2006,6 @@
           m.material.color.copy(col);
         });
 
-        // Lapisan es muncul jika suhu permukaan <= 0.5°C
         if (surfT <= 0.5) {
           iceMesh.visible = true;
           const thick = 0.15 + (0.5 - surfT) * 0.6;
@@ -2082,7 +2014,6 @@
           iceMesh.visible = false;
         }
 
-        // Konveksi aktif kuat pada 4°C < T <= 10°C, melambat saat < 4°C
         const convSpeed = surfT > 4.05 ? 1.35 : 0.15;
         convParticles.forEach(p => {
           p.angle += dt * convSpeed;
@@ -2093,9 +2024,8 @@
           p.mesh.position.y = y;
         });
 
-        // Rumus empiris densitas air (g/cm^3) sekitar 4°C
         const rhoSurf = surfT <= 0
-          ? 0.9167 // Es padat
+          ? 0.9167
           : 1.0000 - 6.8e-6 * Math.pow(surfT - 4.0, 2);
 
         updateLabelText("lakeSurf", surfT <= 0 ? `Lapisan Es (0,0°C)` : `Permukaan (${surfT.toFixed(1)}°C)`, "cool-tag");
@@ -2109,24 +2039,16 @@
         updateRightData([
           { label: "Suhu Permukaan", val: `${surfT.toFixed(1)} °C` },
           { label: "Suhu Dasar Danau", val: `${layerTemps[4].toFixed(1)} °C` },
-          { label: "Massa Jenis Permukaan", val: `${rhoSurf.toFixed(5)} g/cm³` },
-          { label: "Status Konveksi", val: surfT > 4.05 ? "Aktif (Turun)" : "Tahan / Beku Atas" }
+          { label: "Massa Jenis", val: `${rhoSurf.toFixed(5)} g/cm<sup>3</sup>` },
+          { label: "Status Konveksi", val: surfT > 4.05 ? "Aktif (Turun)" : "Tahan / Beku" }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 20.1 PERUBAHAN FASE & KALOR LATEN (1,00 g H2O)
-      // -----------------------------------------------------------------------
       else if (subId === "20.1") {
         const s = state.s20_1;
         const { coil, piston, waterMesh, iceCubes, vaporMols } = sceneObjects;
 
-        // Tahapan untuk m = 1.00 g H2O:
-        // A: -30°C -> 0°C : Q1 = 1 * 2.09 * 30 = 62.7 J
-        // B: Lebur 0°C    : Q2 = 62.7 + 333 = 395.7 J
-        // C: 0°C -> 100°C : Q3 = 395.7 + 1 * 4.186 * 100 = 814.3 J
-        // D: Uap 100°C    : Q4 = 814.3 + 2260 = 3074.3 J
-        // E: 100°C->120°C : Q5 = 3074.3 + 1 * 2.01 * 20 = 3114.5 J
         const Q1 = 62.7, Q2 = 395.7, Q3 = 814.3, Q4 = 3074.3, Q5 = 3114.5;
 
         if (s.autoHeat) {
@@ -2167,7 +2089,6 @@
           steamFrac = 1;
         }
 
-        // Update visual es
         iceCubes.forEach((c, idx) => {
           if (iceFrac > 0.02) {
             c.mesh.visible = true;
@@ -2179,7 +2100,6 @@
           }
         });
 
-        // Update visual air cair
         if (waterFrac > 0.02) {
           waterMesh.visible = true;
           waterMesh.scale.y = Math.max(0.05, waterFrac);
@@ -2189,7 +2109,6 @@
           waterMesh.visible = false;
         }
 
-        // Update visual piston & uap
         const pistonY = 0.6 + steamFrac * 2.2;
         piston.position.y = pistonY;
 
@@ -2221,34 +2140,31 @@
 
         updateRightData([
           { label: "Kalor Terserap (Q)", val: `${Q.toFixed(1)} J` },
-          { label: "Suhu H₂O (T)", val: `${tempC.toFixed(1)} °C` },
+          { label: "Suhu H<sub>2</sub>O (T)", val: `${tempC.toFixed(1)} °C` },
           { label: "Fase Sistem", val: `Tahap ${stageChar}` },
           { label: "Komposisi", val: `Es ${(iceFrac*100).toFixed(0)}% | Uap ${(steamFrac*100).toFixed(0)}%` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 20.2 PROSES GAS & DIAGRAM PV
-      // -----------------------------------------------------------------------
       else if (subId === "20.2") {
         const s = state.s20_2;
         const { reservoir, cylMat, pistonGroup, gasParticles, cylR } = sceneObjects;
 
-        // Gerakkan progress proses bolak-balik secara mulus
         s.progress += dt * 0.38 * s.dir;
         if (s.progress >= 1) { s.progress = 1; s.dir = -1; }
         if (s.progress <= 0) { s.progress = 0; s.dir = 1; }
 
-        const gamma = 5 / 3; // Gas ideal monoatomik
+        const gamma = 5 / 3;
         const P0 = s.P0, V0 = s.V0, T0 = s.T0;
-        const nR = (P0 * V0) / T0; // dalam kPa·L/K = J/K
+        const nR = (P0 * V0) / T0;
         let P = P0, V = V0, T = T0, Q = 0, W = 0, dE = 0;
 
         if (s.process === "isobaric") {
           V = V0 * (1 + s.progress * (s.targetRatio - 1));
           P = P0;
           T = T0 * (V / V0);
-          W = -P0 * (V - V0); // Joule (kPa * L = J)
+          W = -P0 * (V - V0);
           dE = 1.5 * nR * (T - T0);
           Q = dE - W;
           reservoir.visible = true;
@@ -2278,16 +2194,14 @@
           Q = 0;
           dE = 1.5 * nR * (T - T0);
           W = dE;
-          reservoir.visible = false; // Terisolasi termal
+          reservoir.visible = false;
           cylMat.color.setHex(0xf97316);
         }
 
-        // Posisi Y piston berdasarkan volume V (V0=2L -> tinggi gas 1.6)
         const gasH = 1.6 * (V / V0);
         const pistonY = -1.1 + gasH;
         pistonGroup.position.y = pistonY;
 
-        // Kecepatan dan warna partikel mengikuti suhu T
         const speedMult = Math.sqrt(T / T0) * 1.3;
         const pCol = tempToColor(T, 180, 600);
         gasParticles.forEach(p => {
@@ -2329,13 +2243,11 @@
           { label: "Tekanan & Volume", val: `${P.toFixed(1)} kPa | ${V.toFixed(2)} L` },
           { label: "Suhu Gas (T)", val: `${T.toFixed(1)} K` },
           { label: "Kalor (Q) & Kerja (W)", val: `Q:${Q.toFixed(0)}J | W:${W.toFixed(0)}J` },
-          { label: "Perubahan ΔE_int", val: `${dE >= 0 ? "+" : ""}${dE.toFixed(1)} J` }
+          { label: "Perubahan ΔE<sub>int</sub>", val: `${dE >= 0 ? "+" : ""}${dE.toFixed(1)} J` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 20.3 KONDUKSI, KONVEKSI & RADIASI
-      // -----------------------------------------------------------------------
       else if (subId === "20.3") {
         const s = state.s20_3;
         const { condGroup, slab1Segs, slab2Segs, convGroup, airParcels, radGroup, starSphere, photons } = sceneObjects;
@@ -2350,7 +2262,6 @@
         document.getElementById("lbl-tMid").style.display = showCondLbl ? "block" : "none";
 
         if (s.mode === "conduction") {
-          // L1 = L2 = 0.10 m, A = 0.04 m^2
           const L1 = 0.10, L2 = 0.10, A = 0.04;
           const tMid = (s.k1 * L2 * s.th + s.k2 * L1 * s.tc) / (s.k1 * L2 + s.k2 * L1);
           const rateP = (A * (s.th - s.tc)) / (L1 / s.k1 + L2 / s.k2);
@@ -2374,7 +2285,7 @@
           updateRightData([
             { label: "Suhu Antarmuka (T)", val: `${tMid.toFixed(1)} °C` },
             { label: "Laju Kalor (P = Q/t)", val: `${rateP.toFixed(1)} Watt` },
-            { label: "Konduktivitas k₁ / k₂", val: `${s.k1} / ${s.k2} W/m·K` },
+            { label: "Konduktivitas k<sub>1</sub>/k<sub>2</sub>", val: `${s.k1} / ${s.k2} W/m·K` },
             { label: "Gradien Pelat 1 vs 2", val: `${((s.th - tMid)/L1).toFixed(0)} vs ${((tMid - s.tc)/L2).toFixed(0)} °C/m` }
           ]);
         } else if (s.mode === "convection") {
@@ -2383,25 +2294,21 @@
             const u = p.t;
             let x = 0, y = 0, tempNorm = 0.5;
             if (u < 0.25) {
-              // Naik di atas radiator kiri
               const f = u / 0.25;
               x = -2.5;
               y = 0.2 + f * 2.6;
               tempNorm = 0.65 + f * 0.35;
             } else if (u < 0.5) {
-              // Mengalir sepanjang langit-langit ke kanan
               const f = (u - 0.25) / 0.25;
               x = -2.5 + f * 5.1;
               y = 2.8;
               tempNorm = 1.0 - f * 0.45;
             } else if (u < 0.75) {
-              // Mendingin & turun di dekat jendela kanan
               const f = (u - 0.5) / 0.25;
               x = 2.6;
               y = 2.8 - f * 2.6;
               tempNorm = 0.55 - f * 0.55;
             } else {
-              // Mengalir di lantai kembali ke radiator
               const f = (u - 0.75) / 0.25;
               x = 2.6 - f * 5.1;
               y = 0.2;
@@ -2413,15 +2320,14 @@
 
           document.getElementById("stage-status-badge").textContent = "Arus Konveksi Alami di Dalam Ruangan";
           updateRightData([
-            { label: "Suhu Radiator", val: "65,0 °C (Udara Naik)" },
-            { label: "Suhu Jendela", val: "8,0 °C (Udara Turun)" },
-            { label: "Gaya Apung", val: "ρ_hangat < ρ_dingin" },
-            { label: "Sirkulasi", val: "Loop Konveksi Tertutup" }
+            { label: "Suhu Radiator", val: "65,0 °C (Naik)" },
+            { label: "Suhu Jendela", val: "8,0 °C (Turun)" },
+            { label: "Gaya Apung", val: "ρ<sub>hangat</sub> &lt; ρ<sub>dingin</sub>" },
+            { label: "Sirkulasi", val: "Loop Tertutup" }
           ]);
         } else {
-          // Radiasi Stefan-Boltzmann
           const sigma = 5.67e-8;
-          const radius = 0.15; // m
+          const radius = 0.15;
           const area = 4 * Math.PI * radius * radius;
           const T = s.radTemp;
           const power = sigma * area * s.emissivity * Math.pow(T, 4);
@@ -2460,14 +2366,12 @@
             { label: "Suhu Mutlak (T)", val: `${T} K` },
             { label: "Emisivitas (e)", val: `${s.emissivity.toFixed(2)}` },
             { label: "Daya Radiasi (P)", val: `${power.toFixed(1)} Watt` },
-            { label: "Faktor T⁴", val: `${(Math.pow(T / 1000, 4)).toFixed(2)} ×10¹² K⁴` }
+            { label: "Faktor T<sup>4</sup>", val: `${(Math.pow(T / 1000, 4)).toFixed(2)} ×10<sup>12</sup> K<sup>4</sup>` }
           ]);
         }
       }
 
-      // -----------------------------------------------------------------------
-      // 21.1 TUMBUKAN MOLEKUL & TEKANAN
-      // -----------------------------------------------------------------------
+      // 21.1 TUMBUKAN MOLEKUL & TEKANAN (dengan variasi jumlah partikel N)
       else if (subId === "21.1") {
         const s = state.s21_1;
         const { boxGroup, frontWallMat, mols, baseSize } = sceneObjects;
@@ -2479,7 +2383,11 @@
         const half = baseSize / 2 - 0.14;
         const visualSpeed = (vRms / 500) * 3.2;
 
-        mols.forEach(m => {
+        mols.forEach((m, idx) => {
+          const isActive = idx < s.numParticles;
+          m.mesh.visible = isActive;
+          if (!isActive) return;
+
           m.mesh.material.color.setHex(gas.color);
           const step = visualSpeed * m.speedFactor * dt;
           m.mesh.position.addScaledVector(m.dir, step);
@@ -2491,7 +2399,7 @@
           if (m.mesh.position.z > half)  {
             m.mesh.position.z = half;
             m.dir.z *= -1;
-            s.wallFlash = 0.45; // Kilatan impuls tumbukan pada dinding depan
+            s.wallFlash = 0.45;
           }
           if (m.mesh.position.z < -half) { m.mesh.position.z = -half; m.dir.z *= -1; }
         });
@@ -2499,26 +2407,25 @@
         s.wallFlash = Math.max(0.08, s.wallFlash - dt * 2.2);
         frontWallMat.opacity = s.wallFlash;
 
-        // Hitung tekanan makroskopik untuk 1,00 mol gas dalam volume V = 22.4 L * boxScale^3
+        // Tekanan proporsional terhadap jumlah partikel (45 partikel = 1,00 mol)
+        const nMol = s.numParticles / 45.0;
         const volLiters = 22.4 * Math.pow(s.boxScale, 3);
         const volM3 = volLiters * 1e-3;
-        const pressureKPa = (1.0 * R * s.temp) / volM3 / 1000;
+        const pressureKPa = (nMol * R * s.temp) / volM3 / 1000;
         const kAvg = 1.5 * 1.38e-23 * s.temp;
 
         updateLabelText("boxWall", `Tekanan Dinding P = ${pressureKPa.toFixed(1)} kPa`);
-        document.getElementById("stage-status-badge").textContent = `${gas.name} | v_rms = ${vRms.toFixed(0)} m/s`;
+        document.getElementById("stage-status-badge").textContent = `${gas.name} | N = ${s.numParticles} | v_rms = ${vRms.toFixed(0)} m/s`;
 
         updateRightData([
-          { label: "Kelajuan v_rms", val: `${vRms.toFixed(1)} m/s` },
+          { label: "Kelajuan v<sub>rms</sub>", val: `${vRms.toFixed(1)} m/s` },
           { label: "Tekanan Gas (P)", val: `${pressureKPa.toFixed(1)} kPa` },
-          { label: "Volume Kubus (V)", val: `${volLiters.toFixed(1)} Liter` },
-          { label: "K_rata (3/2 k_B T)", val: `${(kAvg * 1e21).toFixed(2)} ×10⁻²¹ J` }
+          { label: "Partikel (N) / Vol", val: `${s.numParticles} | ${volLiters.toFixed(1)} L` },
+          { label: "K<sub>rata</sub> (3/2 k<sub>B</sub>T)", val: `${(kAvg * 1e21).toFixed(2)} ×10<sup>−21</sup> J` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 21.2 EKIPARTISI ENERGI MOLEKUL
-      // -----------------------------------------------------------------------
       else if (subId === "21.2") {
         const s = state.s21_2;
         const { monoGroup, diaGroup, atom1, atom2, springRod } = sceneObjects;
@@ -2540,16 +2447,14 @@
             Math.sin(state.simTime * 2.1) * amp * 0.5
           );
         } else {
-          // Aktivasi bertahap mekanika kuantum untuk molekul diatomik (H2/N2)
-          const rotAct = 1 / (1 + Math.exp(-(Math.log10(T) - 1.85) / 0.14)); // aktif ~70 K
-          const vibAct = 1 / (1 + Math.exp(-(Math.log10(T) - 3.35) / 0.18)); // aktif ~2200 K
+          const rotAct = 1 / (1 + Math.exp(-(Math.log10(T) - 1.85) / 0.14));
+          const vibAct = 1 / (1 + Math.exp(-(Math.log10(T) - 3.35) / 0.18));
           fEff = 3.0 + 2.0 * rotAct + 2.0 * vibAct;
 
           if (vibAct > 0.35) activeModesStr = "Translasi + Rotasi + Vibrasi (f → 7)";
           else if (rotAct > 0.35) activeModesStr = "Translasi + Rotasi (f ≈ 5)";
           else activeModesStr = "Hanya Translasi (f ≈ 3)";
 
-          // Gerak translasi
           const tAmp = 0.22;
           diaGroup.position.set(
             Math.sin(state.simTime * 2.4) * tAmp,
@@ -2557,12 +2462,10 @@
             0
           );
 
-          // Gerak rotasi
           const rotSpeed = rotAct * (1.5 + Math.log10(T) * 1.1);
           diaGroup.rotation.y += rotSpeed * dt;
           diaGroup.rotation.z = Math.sin(state.simTime * 1.7) * 0.35 * rotAct;
 
-          // Gerak vibrasi pegas
           const vibOffset = vibAct * 0.34 * Math.sin(state.simTime * 18);
           atom1.position.x = -1.25 - vibOffset;
           atom2.position.x = 1.25 + vibOffset;
@@ -2578,15 +2481,13 @@
 
         updateRightData([
           { label: "Derajat Kebebasan (f)", val: `${fEff.toFixed(2)}` },
-          { label: "Kalor Jenis C_V", val: `${cvOverR.toFixed(2)} R (${(cvOverR * 8.314).toFixed(1)} J/mol·K)` },
-          { label: "Kalor Jenis C_P", val: `${cpOverR.toFixed(2)} R` },
+          { label: "Kalor Jenis C<sub>V</sub>", val: `${cvOverR.toFixed(2)} R` },
+          { label: "Kalor Jenis C<sub>P</sub>", val: `${cpOverR.toFixed(2)} R` },
           { label: "Indeks Adiabatik (γ)", val: `${gamma.toFixed(3)}` }
         ]);
       }
 
-      // -----------------------------------------------------------------------
       // 21.3 DISTRIBUSI KELAJUAN MAXWELL
-      // -----------------------------------------------------------------------
       else if (subId === "21.3") {
         const s = state.s21_3;
         const { mols, boxSize } = sceneObjects;
@@ -2601,7 +2502,6 @@
         const baseScale = Math.sqrt(s.temp / 300) * Math.sqrt(0.028 / gas.M) * 1.15;
 
         mols.forEach(m => {
-          const speed = m.vNorm * baseScale;
           m.mesh.position.x += m.vx * baseScale * dt;
           m.mesh.position.y += m.vy * baseScale * dt;
           m.mesh.position.z += m.vz * baseScale * dt;
@@ -2613,22 +2513,21 @@
           if (m.mesh.position.z > half)  { m.mesh.position.z = half;  m.vz *= -1; }
           if (m.mesh.position.z < -half) { m.mesh.position.z = -half; m.vz *= -1; }
 
-          // Warna berdasarkan kelajuan relatif terhadap v_avg
           const ratio = m.vNorm / 1.596;
           if (ratio < 0.72) {
-            m.mesh.material.color.setHex(0x38bdf8); // Biru = lambat
+            m.mesh.material.color.setHex(0x38bdf8);
           } else if (ratio < 1.25) {
-            m.mesh.material.color.setHex(0x10b981); // Hijau = sedang
+            m.mesh.material.color.setHex(0x10b981);
           } else {
-            m.mesh.material.color.setHex(0xf43f5e); // Merah/kuning = cepat
+            m.mesh.material.color.setHex(0xf43f5e);
           }
         });
 
         document.getElementById("stage-status-badge").textContent = `${gas.name} pada T = ${s.temp} K`;
         updateRightData([
-          { label: "Paling Mungkin (v_mp)", val: `${vMp.toFixed(0)} m/s` },
-          { label: "Rata-rata (v_avg)", val: `${vAvg.toFixed(0)} m/s` },
-          { label: "Akar Kuadrat (v_rms)", val: `${vRms.toFixed(0)} m/s` },
+          { label: "Paling Mungkin (v<sub>mp</sub>)", val: `${vMp.toFixed(0)} m/s` },
+          { label: "Rata-rata (v<sub>avg</sub>)", val: `${vAvg.toFixed(0)} m/s` },
+          { label: "Akar Kuadrat (v<sub>rms</sub>)", val: `${vRms.toFixed(0)} m/s` },
           { label: "Massa Molar (M)", val: `${(gas.M * 1000).toFixed(2)} g/mol` }
         ]);
       }
@@ -2654,7 +2553,6 @@
         const anchorPos = worldPos.clone();
         const labelWorldPos = worldPos.clone().add(item.offset);
 
-        // Cek apakah di belakang kamera
         const camToPoint = labelWorldPos.clone().sub(camera.position);
         const camDir = new THREE.Vector3();
         camera.getWorldDirection(camDir);
@@ -2671,7 +2569,6 @@
         const ax = (projAnchor.x * 0.5 + 0.5) * w;
         const ay = (-projAnchor.y * 0.5 + 0.5) * h;
 
-        // Hindari tumpang tindih sederhana
         for (const r of placedRects) {
           if (Math.abs(lx - r.x) < 115 && Math.abs(ly - r.y) < 26) {
             ly = r.y - 28;
@@ -2679,7 +2576,6 @@
         }
         placedRects.push({ x: lx, y: ly });
 
-        // Batasi dalam area kanvas
         lx = Math.max(65, Math.min(w - 65, lx));
         ly = Math.max(42, Math.min(h - 24, ly));
 
@@ -2687,7 +2583,6 @@
         item.el.style.left = `${lx}px`;
         item.el.style.top = `${ly}px`;
 
-        // Gambar garis penunjuk tipis & titik jangkar
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
         line.setAttribute("x1", ax);
         line.setAttribute("y1", ay);
@@ -2728,7 +2623,6 @@
       const pw = W - padL - padR;
       const ph = H - padT - padB;
 
-      // Sumbu koordinat standar
       cctx.strokeStyle = "#334155";
       cctx.lineWidth = 1 * dpr;
       cctx.beginPath();
@@ -2742,14 +2636,12 @@
 
       const subId = state.subId;
 
-      // 19.1 Grafik Suhu terhadap Waktu (Kurva Menuju Kesetimbangan)
       if (subId === "19.1") {
         const { tA, tB } = state.s19_1;
         const tEq = (tA + tB) / 2;
         cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
         cctx.fillText("Waktu (t)", padL + pw - 38 * dpr, H - 6 * dpr);
 
-        // Garis kesetimbangan putus-putus
         const yEq = padT + ph * (1 - tEq / 100);
         cctx.strokeStyle = "rgba(16, 185, 129, 0.5)";
         cctx.setLineDash([4 * dpr, 3 * dpr]);
@@ -2759,7 +2651,6 @@
         cctx.stroke();
         cctx.setLineDash([]);
 
-        // Kurva A & Kurva B eksponensial
         const drawExp = (tStart, color) => {
           cctx.strokeStyle = color;
           cctx.lineWidth = 2 * dpr;
@@ -2775,10 +2666,7 @@
         };
         drawExp(tA, "#f43f5e");
         drawExp(tB, "#38bdf8");
-      }
-
-      // 19.2 Grafik ΔL/L0 vs T (Kuningan vs Baja)
-      else if (subId === "19.2") {
+      } else if (subId === "19.2") {
         cctx.fillText("ΔL/L₀", 4 * dpr, padT + 8 * dpr);
         cctx.fillText("T (°C)", padL + pw - 28 * dpr, H - 6 * dpr);
 
@@ -2787,7 +2675,7 @@
           cctx.lineWidth = 2 * dpr;
           cctx.beginPath();
           [-50, 500].forEach((t, i) => {
-            const strain = alpha * (t - 25); // -0.0014 s/d +0.009
+            const strain = alpha * (t - 25);
             const x = padL + ((t + 50) / 550) * pw;
             const y = padT + ph * (1 - (strain + 0.002) / 0.012);
             if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
@@ -2803,10 +2691,7 @@
         cctx.moveTo(curX, padT);
         cctx.lineTo(curX, padT + ph);
         cctx.stroke();
-      }
-
-      // 19.3 Grafik Massa Jenis Air ρ vs T (0°C - 10°C)
-      else if (subId === "19.3") {
+      } else if (subId === "19.3") {
         cctx.fillText("ρ (g/cm³)", 2 * dpr, padT + 8 * dpr);
         cctx.fillText("0°C          4°C               10°C", padL, H - 6 * dpr);
 
@@ -2822,7 +2707,6 @@
         }
         cctx.stroke();
 
-        // Titik aktif suhu permukaan
         const tCur = Math.max(0, state.s19_3.airTemp);
         const rhoCur = 1.0000 - 6.8e-6 * Math.pow(tCur - 4.0, 2);
         const px = padL + (tCur / 10) * pw;
@@ -2831,16 +2715,11 @@
         cctx.beginPath();
         cctx.arc(px, py, 4.5 * dpr, 0, Math.PI * 2);
         cctx.fill();
-      }
-
-      // 20.1 Kurva Pemanasan Kalor Laten (A-B-C-D-E)
-      else if (subId === "20.1") {
+      } else if (subId === "20.1") {
         cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
         cctx.fillText("Kalor Q (J)", padL + pw - 46 * dpr, H - 6 * dpr);
 
-        const pts = [
-          [0, -30], [62.7, 0], [395.7, 0], [814.3, 100], [3074.3, 100], [3114.5, 120]
-        ];
+        const pts = [[0, -30], [62.7, 0], [395.7, 0], [814.3, 100], [3074.3, 100], [3114.5, 120]];
         cctx.strokeStyle = "#f97316";
         cctx.lineWidth = 2.2 * dpr;
         cctx.beginPath();
@@ -2851,7 +2730,6 @@
         });
         cctx.stroke();
 
-        // Label huruf A, B, C, D, E
         const labels = [["A", 30, -18], ["B", 220, 8], ["C", 600, 52], ["D", 1900, 108], ["E", 3080, 118]];
         cctx.fillStyle = "#cbd5e1";
         labels.forEach(([ch, q, t]) => {
@@ -2860,7 +2738,6 @@
           cctx.fillText(ch, x - 3 * dpr, y);
         });
 
-        // Titik posisi Q saat ini
         const Q = state.s20_1.heatAdded;
         let tNow = 0;
         if (Q <= 62.7) tNow = -30 + (Q / 62.7) * 30;
@@ -2875,10 +2752,7 @@
         cctx.beginPath();
         cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
         cctx.fill();
-      }
-
-      // 20.2 Diagram PV
-      else if (subId === "20.2") {
+      } else if (subId === "20.2") {
         const s = state.s20_2;
         cctx.fillText("P (kPa)", 3 * dpr, padT + 8 * dpr);
         cctx.fillText("Volume V (L)", padL + pw - 52 * dpr, H - 6 * dpr);
@@ -2913,7 +2787,6 @@
         }
         cctx.stroke();
 
-        // Titik keadaan saat ini
         let curV = s.V0, curP = s.P0;
         if (s.process === "isobaric") curV = s.V0 * (1 + s.progress * (s.targetRatio - 1));
         else if (s.process === "isovolumetric") curP = s.P0 * (1 + s.progress * (s.targetRatio - 1));
@@ -2929,10 +2802,7 @@
         cctx.beginPath();
         cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
         cctx.fill();
-      }
-
-      // 20.3 Profil Suhu Konduksi atau Kurva Radiasi T^4
-      else if (subId === "20.3") {
+      } else if (subId === "20.3") {
         const s = state.s20_3;
         if (s.mode === "conduction") {
           cctx.fillText("T (°C)", 4 * dpr, padT + 8 * dpr);
@@ -2974,10 +2844,7 @@
         } else {
           cctx.fillText("Arus Konveksi Tertutup", padL + 25 * dpr, padT + ph / 2);
         }
-      }
-
-      // 21.1 Bar Chart v_rms Berbagai Gas pada Suhu T
-      else if (subId === "21.1") {
+      } else if (subId === "21.1") {
         const T = state.s21_1.temp;
         const keys = ["H2", "He", "N2", "O2", "CO2"];
         const maxV = Math.sqrt((3 * 8.314 * 1000) / 0.00202);
@@ -2995,14 +2862,10 @@
           cctx.fillStyle = "#cbd5e1";
           cctx.fillText(k, bx + barW * 0.2, H - 6 * dpr);
         });
-      }
-
-      // 21.2 Kurva Logaritmik Cv/R vs Suhu T (Gambar 21.6 Serway)
-      else if (subId === "21.2") {
+      } else if (subId === "21.2") {
         cctx.fillText("Cv/R", 4 * dpr, padT + 8 * dpr);
         cctx.fillText("20K        300K         10000K", padL, H - 6 * dpr);
 
-        // Garis tangga kuantum diatomik
         cctx.strokeStyle = "#f43f5e";
         cctx.lineWidth = 2.2 * dpr;
         cctx.beginPath();
@@ -3018,7 +2881,6 @@
         }
         cctx.stroke();
 
-        // Titik suhu aktif
         const lgCur = Math.log10(state.s21_2.temp);
         const rotA = 1 / (1 + Math.exp(-(lgCur - 1.85) / 0.14));
         const vibA = 1 / (1 + Math.exp(-(lgCur - 3.35) / 0.18));
@@ -3029,10 +2891,7 @@
         cctx.beginPath();
         cctx.arc(cx, cy, 4.5 * dpr, 0, Math.PI * 2);
         cctx.fill();
-      }
-
-      // 21.3 Kurva Distribusi Kelajuan Maxwell-Boltzmann N_v
-      else if (subId === "21.3") {
+      } else if (subId === "21.3") {
         const s = state.s21_3;
         const gas = GAS_DATA[s.gas];
         const R = 8.314;
@@ -3056,7 +2915,6 @@
         }
         cctx.stroke();
 
-        // Penanda vertikal v_mp, v_avg, v_rms
         const drawMarker = (vVal, color, lbl) => {
           if (vVal > maxV) return;
           const x = padL + (vVal / maxV) * pw;
@@ -3141,12 +2999,8 @@
       };
 
       if (subId === "19.1") {
-        addSlider("tA", "Suhu Awal Balok A", 0, 100, 1, state.s19_1.tA, "°C", v => {
-          state.s19_1.tA = v;
-        });
-        addSlider("tB", "Suhu Awal Balok B", 0, 100, 1, state.s19_1.tB, "°C", v => {
-          state.s19_1.tB = v;
-        });
+        addSlider("tA", "Suhu Awal Balok A", 0, 100, 1, state.s19_1.tA, "°C", v => { state.s19_1.tA = v; });
+        addSlider("tB", "Suhu Awal Balok B", 0, 100, 1, state.s19_1.tB, "°C", v => { state.s19_1.tB = v; });
         addButtons([
           { text: "🌡 Probe ke Balok A", cls: "warm", onClick: () => { state.s19_1.probeMode = "A"; } },
           { text: "🌡 Probe ke Balok B", cls: "cool", onClick: () => { state.s19_1.probeMode = "B"; } },
@@ -3168,31 +3022,19 @@
             { val: "baja", text: "Baja (α = 11×10⁻⁶/°C)" }
           ], state.s19_2.material, v => { state.s19_2.material = v; });
         }
-        addSlider("temp19_2", "Suhu Logam (T)", -50, 500, 5, state.s19_2.temp, "°C", v => {
-          state.s19_2.temp = v;
-        });
+        addSlider("temp19_2", "Suhu Logam (T)", -50, 500, 5, state.s19_2.temp, "°C", v => { state.s19_2.temp = v; });
       } else if (subId === "19.3") {
-        addSlider("airT", "Suhu Udara Permukaan", -4, 10, 0.2, state.s19_3.airTemp, "°C", v => {
-          state.s19_3.airTemp = v;
-        });
+        addSlider("airT", "Suhu Udara Permukaan", -4, 10, 0.2, state.s19_3.airTemp, "°C", v => { state.s19_3.airTemp = v; });
         addButtons([
-          { text: "❄ Dinginkan ke 0°C", cls: "cool", onClick: () => {
-            state.s19_3.airTemp = -1.0;
-            renderLeftControls("19.3");
-          }},
-          { text: "💧 Atur ke 4,0°C (ρ_maks)", cls: "primary", onClick: () => {
-            state.s19_3.airTemp = 4.0;
-            renderLeftControls("19.3");
-          }}
+          { text: "❄ Dinginkan ke 0°C", cls: "cool", onClick: () => { state.s19_3.airTemp = -1.0; renderLeftControls("19.3"); } },
+          { text: "💧 Atur ke 4,0°C (ρ_maks)", cls: "primary", onClick: () => { state.s19_3.airTemp = 4.0; renderLeftControls("19.3"); } }
         ]);
       } else if (subId === "20.1") {
         addSlider("q20_1", "Kalor Masuk Manual (Q)", 0, 3114, 10, Math.round(state.s20_1.heatAdded), "J", v => {
           state.s20_1.autoHeat = false;
           state.s20_1.heatAdded = v;
         });
-        addSlider("rate20_1", "Daya Pemanas (P)", 50, 500, 10, state.s20_1.heatingRate, "J/s", v => {
-          state.s20_1.heatingRate = v;
-        });
+        addSlider("rate20_1", "Daya Pemanas (P)", 50, 500, 10, state.s20_1.heatingRate, "J/s", v => { state.s20_1.heatingRate = v; });
         addButtons([
           { text: "🔥 Panaskan Otomatis", cls: "warm", onClick: () => { state.s20_1.autoHeat = true; } },
           { text: "⏸ Hentikan Pemanas", onClick: () => { state.s20_1.autoHeat = false; } }
@@ -3208,9 +3050,7 @@
           state.s20_2.progress = 0;
           state.s20_2.dir = 1;
         });
-        addSlider("ratio20_2", "Rasio Ekspansi / Tekanan", 1.2, 2.2, 0.1, state.s20_2.targetRatio, "×", v => {
-          state.s20_2.targetRatio = v;
-        });
+        addSlider("ratio20_2", "Rasio Ekspansi / Tekanan", 1.2, 2.2, 0.1, state.s20_2.targetRatio, "×", v => { state.s20_2.targetRatio = v; });
       } else if (subId === "20.3") {
         addSelect("mode20_3", "Mekanisme Transfer Kalor", [
           { val: "conduction", text: "1. Konduksi (Dua Pelat Seri)" },
@@ -3238,6 +3078,7 @@
           val: k, text: GAS_DATA[k].name
         })), state.s21_1.gas, v => { state.s21_1.gas = v; });
         addSlider("temp21_1", "Suhu Mutlak Gas (T)", 100, 1000, 10, state.s21_1.temp, "K", v => { state.s21_1.temp = v; });
+        addSlider("num21_1", "Jumlah Partikel (N)", 10, 150, 5, state.s21_1.numParticles, "partikel", v => { state.s21_1.numParticles = v; });
         addSlider("vol21_1", "Skala Sisi Kubus (d)", 0.75, 1.35, 0.05, state.s21_1.boxScale, "×", v => { state.s21_1.boxScale = v; });
       } else if (subId === "21.2") {
         addSelect("mol21_2", "Struktur Molekul Gas", [
@@ -3260,20 +3101,19 @@
 
     function updateRightConceptPanel(subObj) {
       document.getElementById("info-title").textContent = subObj.title;
-      document.getElementById("info-desc").textContent = subObj.desc;
+      document.getElementById("info-desc").innerHTML = subObj.desc;
       document.getElementById("info-formula").innerHTML =
         subObj.formulas.map(f => `<div>${f}</div>`).join("") +
         `<div class="formula-sub">${subObj.formulaNote}</div>`;
       document.getElementById("chart-title").textContent = subObj.chartTitle;
       document.getElementById("chart-subtitle").textContent = subObj.chartSub;
-      document.getElementById("info-pitfall").textContent = subObj.pitfall;
+      document.getElementById("info-pitfall").innerHTML = subObj.pitfall;
     }
 
     function selectSubmodule(subId) {
       state.subId = subId;
       state.simTime = 0;
 
-      // Highlight tombol submenu
       document.querySelectorAll(".sub-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.sub === subId);
       });
@@ -3321,7 +3161,7 @@
       if (state.subId === "20.1") { state.s20_1.heatAdded = 0; state.s20_1.autoHeat = true; }
       if (state.subId === "20.2") { state.s20_2.progress = 0; state.s20_2.dir = 1; }
       if (state.subId === "20.3") { state.s20_3.th = 400; state.s20_3.tc = 20; state.s20_3.radTemp = 1200; }
-      if (state.subId === "21.1") { state.s21_1.temp = 300; state.s21_1.boxScale = 1.0; }
+      if (state.subId === "21.1") { state.s21_1.temp = 300; state.s21_1.boxScale = 1.0; state.s21_1.numParticles = 45; }
       if (state.subId === "21.2") { state.s21_2.temp = 300; }
       if (state.subId === "21.3") { state.s21_3.temp = 300; }
       selectSubmodule(state.subId);
@@ -3340,7 +3180,6 @@
       resetCameraForSubmodule(state.subId);
     });
 
-    // Penyesuaian ukuran kanvas responsif
     function handleResize() {
       const w = container.clientWidth;
       const h = container.clientHeight;
@@ -3352,7 +3191,6 @@
     }
     window.addEventListener("resize", handleResize);
 
-    // Loop Animasi Utama
     let lastTime = performance.now();
     function animate(now) {
       requestAnimationFrame(animate);
@@ -3370,7 +3208,6 @@
       renderMiniChart();
     }
 
-    // Mulai Aplikasi saat Window Loaded
     window.onload = function () {
       handleResize();
       selectChapter(19);
